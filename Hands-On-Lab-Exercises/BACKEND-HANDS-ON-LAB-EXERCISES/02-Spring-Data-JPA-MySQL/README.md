@@ -44,7 +44,7 @@ App runs on `http://localhost:8080`. The `studentdb` database and `students` tab
 
 ## Exercise 3 — Verify in MySQL
 
-Run the queries in `studentdb.sql`:
+Run the queries in `sql/studentdb.sql`:
 
 ```sql
 USE studentdb;
