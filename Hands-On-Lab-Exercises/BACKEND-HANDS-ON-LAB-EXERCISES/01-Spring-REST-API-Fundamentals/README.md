@@ -5,7 +5,7 @@ Spring Boot REST API supporting full in-memory CRUD operations for students.
 ## Run
 
 ```bash
-cd Hands-On-Lab-Exercises/BACKEND-HANDS-ON-LAB-EXERCISES/Spring-REST-API-Fundamentals
+cd Hands-On-Lab-Exercises/BACKEND-HANDS-ON-LAB-EXERCISES/01-Spring-REST-API-Fundamentals
 mvn spring-boot:run
 ```
 
