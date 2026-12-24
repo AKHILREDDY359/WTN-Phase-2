@@ -16,3 +16,4 @@ Spring Boot and Spring Data JPA lab exercises in order.
 | 10 | Spring Cloud Gateway | [10-Spring-Cloud-Gateway](./10-Spring-Cloud-Gateway/) |
 | 11 | Circuit Breaker using Resilience4J | [11-Circuit-Breaker-Resilience4J](./11-Circuit-Breaker-Resilience4J/) |
 | 12 | Event-Driven Microservices using Apache Kafka | [12-Event-Driven-Microservices-Kafka](./12-Event-Driven-Microservices-Kafka/) |
+| 13 | GenAI and Backend Evaluation (Mini Project) | [13-GenAI-And-Backend-Evaluation](./13-GenAI-And-Backend-Evaluation/) |

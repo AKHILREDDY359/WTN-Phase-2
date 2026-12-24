@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Student Management Microservices (Mini Project)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register Student (via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Ananya Rao\",\n  \"department\": \"CSE\",\n  \"email\": \"ananya@example.edu\"\n}"
+        },
+        "url": "{{gateway}}/api/students"
+      }
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/students"
+      }
+    },
+    {
+      "name": "Add Course (via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Spring Boot Microservices\",\n  \"credits\": 4\n}"
+        },
+        "url": "{{gateway}}/api/courses"
+      }
+    },
+    {
+      "name": "Get All Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/courses"
+      }
+    },
+    {
+      "name": "Add Marks (via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 92.5\n}"
+        },
+        "url": "{{gateway}}/api/marks"
+      }
+    },
+    {
+      "name": "Get Marks With Student & Course Details (Feign + Resilience4J)",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/marks/details/1"
+      }
+    },
+    {
+      "name": "Get Kafka Events Received by Marks Service",
+      "request": {
+        "method": "GET",
+        "url": "{{gateway}}/api/marks/events"
+      }
+    }
+  ]
+}
