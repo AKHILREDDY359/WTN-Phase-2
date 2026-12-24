@@ -1,0 +1,38 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.navbar {
+  display: flex;
+  gap: 16px;
+  background: #1e293b;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.box {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
