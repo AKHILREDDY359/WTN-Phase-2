@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.field {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+input, select {
+  padding: 8px;
+  margin-top: 4px;
+}
+
+button {
+  margin-right: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.status {
+  margin-top: 10px;
+  color: #065f46;
+  font-weight: bold;
+}

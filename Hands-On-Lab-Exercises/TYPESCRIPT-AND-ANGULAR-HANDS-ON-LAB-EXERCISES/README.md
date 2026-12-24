@@ -6,3 +6,5 @@ TypeScript and Angular lab exercises aligned with the Student Management System 
 | --- | --- | --- |
 | 01 | TypeScript Fundamentals | [01-TypeScript-Fundamentals](./01-TypeScript-Fundamentals/) |
 | 02 | Angular Overview and Angular CLI | [02-Angular-Overview-And-CLI](./02-Angular-Overview-And-CLI/) |
+| 03 | Angular Components and Data Binding | [03-Angular-Components-And-Data-Binding](./03-Angular-Components-And-Data-Binding/) |
+| 04 | Angular Directives and Pipes | [04-Angular-Directives-And-Pipes](./04-Angular-Directives-And-Pipes/) |
