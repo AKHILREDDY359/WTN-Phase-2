@@ -14,3 +14,4 @@ Spring Boot and Spring Data JPA lab exercises in order.
 | 08 | Convert Monolith into Microservices | [08-Convert-Monolith-Into-Microservices](./08-Convert-Monolith-Into-Microservices/) |
 | 09 | Netflix OSS and Spring Cloud | [09-Netflix-OSS-And-Spring-Cloud](./09-Netflix-OSS-And-Spring-Cloud/) |
 | 10 | Spring Cloud Gateway | [10-Spring-Cloud-Gateway](./10-Spring-Cloud-Gateway/) |
+| 11 | Circuit Breaker using Resilience4J | [11-Circuit-Breaker-Resilience4J](./11-Circuit-Breaker-Resilience4J/) |
