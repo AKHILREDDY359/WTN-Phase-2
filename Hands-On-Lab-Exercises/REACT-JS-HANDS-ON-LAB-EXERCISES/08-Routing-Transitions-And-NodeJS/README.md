@@ -24,6 +24,6 @@ cd react-routing && npm install && npm run dev
 # Node.js core concepts demo
 node nodejs-basics/basics-demo.js
 
-# Node.js student JSON HTTP server (http://localhost:5000/students)
+# Node.js student JSON HTTP server (http://localhost:5001/students)
 node nodejs-basics/server.js
 ```

@@ -2,7 +2,7 @@ const http = require('http')
 const fs = require('fs')
 const path = require('path')
 
-const PORT = 5000
+const PORT = 5001
 const studentsFile = path.join(__dirname, 'data', 'students.json')
 
 // Exercises 4 & 6: Basic Node.js HTTP server returning student JSON
