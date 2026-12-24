@@ -13,3 +13,4 @@ TypeScript and Angular lab exercises aligned with the Student Management System 
 | 07 | Angular Services and Dependency Injection | [07-Angular-Services-And-DI](./07-Angular-Services-And-DI/) |
 | 08 | Angular Routing and REST API Integration | [08-Angular-Routing-And-REST-API](./08-Angular-Routing-And-REST-API/) |
 | 09 | Angular Forms | [09-Angular-Forms](./09-Angular-Forms/) |
+| 10 | Angular Material and Angular Evaluation | [10-Angular-Material-And-Evaluation](./10-Angular-Material-And-Evaluation/) |
