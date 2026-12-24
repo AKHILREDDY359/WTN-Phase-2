@@ -52,7 +52,7 @@ flowchart TD
 - **Database script**: [sql/database-setup.sql](./sql/database-setup.sql)
 - **Postman collection**: [postman/Student-Management-Microservices.postman_collection.json](./postman/Student-Management-Microservices.postman_collection.json)
 - **Kafka Docker Compose (optional)**: [docker-compose.yml](./docker-compose.yml)
-- **Architecture diagram**: above (Mermaid)
+- **Architecture diagram**: above (SVG + Mermaid)
 
 ## Quick Run Order
 
