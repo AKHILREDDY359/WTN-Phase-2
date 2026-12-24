@@ -11,3 +11,4 @@ Spring Boot and Spring Data JPA lab exercises in order.
 | 05 | Spring Testing and Mocking | [05-Spring-Testing-And-Mocking](./05-Spring-Testing-And-Mocking/) |
 | 06 | API Documentation using OpenAPI | [06-API-Documentation-OpenAPI](./06-API-Documentation-OpenAPI/) |
 | 07 | Introduction to Microservices | [07-Introduction-To-Microservices](./07-Introduction-To-Microservices/) |
+| 08 | Convert Monolith into Microservices | [08-Convert-Monolith-Into-Microservices](./08-Convert-Monolith-Into-Microservices/) |
