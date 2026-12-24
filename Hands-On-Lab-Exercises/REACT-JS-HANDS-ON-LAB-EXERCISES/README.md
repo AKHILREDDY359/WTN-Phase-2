@@ -7,3 +7,4 @@ React JS lab exercises connected to the Student Management System, in numbered o
 | 01 | Introduction to React and Project Setup | [01-Introduction-To-React-And-Project-Setup](./01-Introduction-To-React-And-Project-Setup/) |
 | 02 | React Components and JSX | [02-React-Components-And-JSX](./02-React-Components-And-JSX/) |
 | 03 | React Props and State | [03-React-Props-And-State](./03-React-Props-And-State/) |
+| 04 | React Events, Refs and Lifecycle | [04-React-Events-Refs-And-Lifecycle](./04-React-Events-Refs-And-Lifecycle/) |
