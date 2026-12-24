@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.app-header {
+  background-color: #1f4e79;
+  color: #fff;
+  padding: 18px 22px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.box {
+  background-color: #fff;
+  border: 1px solid #d9dee4;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.box h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: #1f4e79;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+input,
+select {
+  padding: 7px 10px;
+  border: 1px solid #bfc7d1;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+button {
+  padding: 7px 13px;
+  border: none;
+  border-radius: 5px;
+  background-color: #1f4e79;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #163a5a;
+}
+
+button.secondary {
+  background-color: #607d8b;
+}
+
+button.danger {
+  background-color: #c62828;
+}
+
+button.edit {
+  background-color: #2e7d32;
+}
+
+.banner {
+  background-color: #e8f5e9;
+  border: 1px solid #81c784;
+  color: #1b5e20;
+  padding: 9px 12px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.banner.error {
+  background-color: #ffebee;
+  border-color: #e57373;
+  color: #b71c1c;
+}
+
+.lookup-result {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: #f8fbff;
+  border: 1px solid #b6d0eb;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+th,
+td {
+  border: 1px solid #d9dee4;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #eef3f8;
+  color: #1f4e79;
+}
+
+.muted {
+  color: #666;
+  font-size: 13px;
+}
