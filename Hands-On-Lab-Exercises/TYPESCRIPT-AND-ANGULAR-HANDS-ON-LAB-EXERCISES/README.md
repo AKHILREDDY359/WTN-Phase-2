@@ -11,3 +11,4 @@ TypeScript and Angular lab exercises aligned with the Student Management System 
 | 05 | Nested Components and Component Communication | [05-Angular-Nested-Components-And-Communication](./05-Angular-Nested-Components-And-Communication/) |
 | 06 | Angular Lifecycle Methods | [06-Angular-Lifecycle-Methods](./06-Angular-Lifecycle-Methods/) |
 | 07 | Angular Services and Dependency Injection | [07-Angular-Services-And-DI](./07-Angular-Services-And-DI/) |
+| 08 | Angular Routing and REST API Integration | [08-Angular-Routing-And-REST-API](./08-Angular-Routing-And-REST-API/) |
