@@ -9,3 +9,4 @@ Spring Boot and Spring Data JPA lab exercises in order.
 | 03 | Spring Data JPA Advanced Operations | [03-Spring-Data-JPA-Advanced-Operations](./03-Spring-Data-JPA-Advanced-Operations/) |
 | 04 | Exception Handling and REST API Validation | [04-Exception-Handling-And-Validation](./04-Exception-Handling-And-Validation/) |
 | 05 | Spring Testing and Mocking | [05-Spring-Testing-And-Mocking](./05-Spring-Testing-And-Mocking/) |
+| 06 | API Documentation using OpenAPI | [06-API-Documentation-OpenAPI](./06-API-Documentation-OpenAPI/) |
