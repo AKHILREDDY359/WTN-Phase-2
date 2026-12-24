@@ -12,3 +12,4 @@ React JS lab exercises connected to the Student Management System, in numbered o
 | 06 | Higher Order Components and Render Props | [06-HOC-And-Render-Props](./06-HOC-And-Render-Props/) |
 | 07 | Context API and React Router | [07-Context-API-And-React-Router](./07-Context-API-And-React-Router/) |
 | 08 | Routing Transitions and Node.js | [08-Routing-Transitions-And-NodeJS](./08-Routing-Transitions-And-NodeJS/) |
+| 09 | ReactJS Evaluation and Backend Integration | [09-ReactJS-Evaluation-And-Backend-Integration](./09-ReactJS-Evaluation-And-Backend-Integration/) |
