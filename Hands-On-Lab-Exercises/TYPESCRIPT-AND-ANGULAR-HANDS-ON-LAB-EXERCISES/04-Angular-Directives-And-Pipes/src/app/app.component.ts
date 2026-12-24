@@ -37,7 +37,7 @@ interface Student {
                 <th>ID</th>
                 <th>Name (UpperCasePipe)</th>
                 <th>Email (LowerCasePipe)</th>
-                <th>Dept (@switch)</th>
+                <th>Department</th>
                 <th>Marks (DecimalPipe)</th>
                 <th>Fee (CurrencyPipe)</th>
                 <th>Joined (DatePipe)</th>
