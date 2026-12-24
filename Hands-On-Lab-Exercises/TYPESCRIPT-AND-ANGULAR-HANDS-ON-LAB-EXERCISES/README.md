@@ -1,3 +1,7 @@
 # TypeScript and Angular Hands-On Lab Exercises
 
-TypeScript and Angular lab exercises will be added here in numbered order (`01-`, `02-`, ...).
+TypeScript and Angular lab exercises aligned with the Student Management System backend, in numbered order.
+
+| # | Topic | Folder |
+| --- | --- | --- |
+| 01 | TypeScript Fundamentals | [01-TypeScript-Fundamentals](./01-TypeScript-Fundamentals/) |

@@ -1,0 +1,13 @@
+{
+  "name": "typescript-fundamentals",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "run:basics": "node dist/01-basics.js",
+    "run:class": "node dist/02-student-class.js",
+    "run:oop": "node dist/03-inheritance-interface.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
