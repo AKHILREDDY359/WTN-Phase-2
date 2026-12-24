@@ -8,3 +8,4 @@ TypeScript and Angular lab exercises aligned with the Student Management System 
 | 02 | Angular Overview and Angular CLI | [02-Angular-Overview-And-CLI](./02-Angular-Overview-And-CLI/) |
 | 03 | Angular Components and Data Binding | [03-Angular-Components-And-Data-Binding](./03-Angular-Components-And-Data-Binding/) |
 | 04 | Angular Directives and Pipes | [04-Angular-Directives-And-Pipes](./04-Angular-Directives-And-Pipes/) |
+| 05 | Nested Components and Component Communication | [05-Angular-Nested-Components-And-Communication](./05-Angular-Nested-Components-And-Communication/) |
