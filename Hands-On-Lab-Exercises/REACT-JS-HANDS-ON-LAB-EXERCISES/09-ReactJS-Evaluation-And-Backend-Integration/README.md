@@ -12,7 +12,7 @@ Complete **Student Management System** React frontend connected live to the Spri
   - **Student Delete** (`DELETE /students/{id}`)
   - **Student Search** (live filter by `studentName` or `department`)
 - **Exercise 3**: Loading banner (`Loading...`), success banner, and error alert banner.
-- **Exercise 4**: Complete mini-project with live CRUD demonstration and screenshots below.
+- **Exercise 4**: Complete mini-project with live CRUD demonstration and 8 verified screenshots below.
 
 ## Run Locally
 
@@ -38,13 +38,33 @@ Open `http://localhost:5173`.
 | 1 | Initial load | `GET /students` → `200 OK` | Loaded 2 seeded students (`101` Ananya Rao, `102` Vikram Nair) |
 | 2 | Register Kiran Das | `POST /students` → `201 Created` | Added student (`IT`, marks `91.5`) with green success alert |
 | 3 | Search `"Kiran"` | Client-side filter | Displayed `Student List (1)` — Kiran Das only |
-| 4 | Edit Kiran Das | `PUT /students/103` → `200 OK` | Updated department to `CSE` and marks to `95` |
-| 5 | Delete Kiran Das | `DELETE /students/103` → `200 OK` | Removed row and showed `Deleted student #103` |
+| 4 | Edit / Update Kiran Das | `PUT /students/{id}` → `200 OK` | Updated department to `CSE` and marks to `95` |
+| 5 | Validation checks | Client-side validation | Showed red error banners for empty name & invalid marks (`150`) |
+| 6 | Empty search `"XYZ"` | Client-side filter | Displayed `Student List (0)` and `No matching students found.` |
+| 7 | Delete student | `DELETE /students/{id}` → `200 OK` | Removed row and showed green delete confirmation banner |
 
-## Screenshots
+## Screenshots (8 Verified Screens)
 
 ### 1. Student Registration (`POST /students` — 3 Students Live)
 ![Student registered successfully](./screenshots/01-student-registered.png)
 
-### 2. After Delete (`DELETE /students/103` — Restored to 2 Students)
-![Student deleted confirmation](./screenshots/02-student-deleted.png)
+### 2. Live Search Filter (`"Kiran"` → 1 Result)
+![Search filter showing Kiran Das](./screenshots/02-search-filter.png)
+
+### 3. Student Updated (`PUT /students/104` — Dept `CSE`, Marks `95`)
+![Student updated confirmation](./screenshots/03-student-updated.png)
+
+### 4. Edit Mode Form (Pre-filled with Student Details & Cancel Button)
+![Edit mode form pre-filled](./screenshots/04-edit-mode-form.png)
+
+### 5. Validation Error — Empty Student Name
+![Validation error for empty student name](./screenshots/05-validation-error.png)
+
+### 6. Validation Error — Marks Out of Range (`150`)
+![Validation error for invalid marks](./screenshots/06-invalid-marks-error.png)
+
+### 7. Empty Search State (`"XYZ"` — No Matching Students)
+![No matching students found](./screenshots/07-no-search-results.png)
+
+### 8. After Delete (`DELETE /students/103` — Restored to 2 Students)
+![Student deleted confirmation](./screenshots/08-student-deleted.png)
