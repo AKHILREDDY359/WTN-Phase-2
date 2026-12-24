@@ -9,3 +9,4 @@ React JS lab exercises connected to the Student Management System, in numbered o
 | 03 | React Props and State | [03-React-Props-And-State](./03-React-Props-And-State/) |
 | 04 | React Events, Refs and Lifecycle | [04-React-Events-Refs-And-Lifecycle](./04-React-Events-Refs-And-Lifecycle/) |
 | 05 | Composable Components and Form Handling | [05-Composable-Components-And-Forms](./05-Composable-Components-And-Forms/) |
+| 06 | Higher Order Components and Render Props | [06-HOC-And-Render-Props](./06-HOC-And-Render-Props/) |
