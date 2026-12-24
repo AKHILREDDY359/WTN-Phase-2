@@ -34,3 +34,5 @@ class Student {
 
 const s1 = new Student(101, 'Ananya Rao', 'CSE', 'ananya@example.edu', 88.5)
 s1.displayDetails()
+
+export {}

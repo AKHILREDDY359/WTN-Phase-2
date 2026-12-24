@@ -59,3 +59,5 @@ console.log('--- Student Records ---')
 for (const student of students) {
   console.log(student.getSummary())
 }
+
+export {}
