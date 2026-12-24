@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" width="1040" height="660" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#334155"/>
+    </marker>
+    <marker id="arrowDash" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d97706"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="660" fill="#f8fafc" rx="12"/>
+  <text x="520" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Student Management Microservices Architecture</text>
+  <text x="520" y="60" text-anchor="middle" font-size="13" fill="#475569">Spring Boot • Spring Cloud Gateway • Eureka • OpenFeign • Resilience4J • Apache Kafka • MySQL</text>
+
+  <!-- Client / Postman -->
+  <rect x="420" y="84" width="200" height="52" rx="10" fill="#1e293b"/>
+  <text x="520" y="108" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Client / Postman</text>
+  <text x="520" y="125" text-anchor="middle" font-size="11" fill="#cbd5e1">REST / Swagger UI</text>
+
+  <!-- API Gateway -->
+  <rect x="395" y="176" width="250" height="60" rx="10" fill="#2563eb"/>
+  <text x="520" y="202" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">API Gateway (:8080)</text>
+  <text x="520" y="221" text-anchor="middle" font-size="11" fill="#dbeafe">Spring Cloud Gateway • StripPrefix=1</text>
+
+  <!-- Eureka Server -->
+  <rect x="750" y="176" width="230" height="60" rx="10" fill="#7c3aed"/>
+  <text x="865" y="202" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Eureka Server (:8761)</text>
+  <text x="865" y="221" text-anchor="middle" font-size="11" fill="#ede9fe">Service Discovery Dashboard</text>
+
+  <!-- Student Service -->
+  <rect x="60" y="318" width="240" height="92" rx="10" fill="#0f766e"/>
+  <text x="180" y="346" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Student Service (:8081)</text>
+  <text x="180" y="366" text-anchor="middle" font-size="11" fill="#ccfbf1">STUDENT-SERVICE • Swagger UI</text>
+  <text x="180" y="384" text-anchor="middle" font-size="11" fill="#ccfbf1">Kafka Producer • JUnit / Mockito</text>
+
+  <!-- Course Service -->
+  <rect x="400" y="318" width="240" height="92" rx="10" fill="#0369a1"/>
+  <text x="520" y="346" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Course Service (:8082)</text>
+  <text x="520" y="366" text-anchor="middle" font-size="11" fill="#e0f2fe">COURSE-SERVICE • Swagger UI</text>
+  <text x="520" y="384" text-anchor="middle" font-size="11" fill="#e0f2fe">JPA / MySQL • JUnit / Mockito</text>
+
+  <!-- Marks Service -->
+  <rect x="740" y="318" width="240" height="92" rx="10" fill="#b91c1c"/>
+  <text x="860" y="346" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Marks Service (:8083)</text>
+  <text x="860" y="366" text-anchor="middle" font-size="11" fill="#fee2e2">MARKS-SERVICE • Swagger UI</text>
+  <text x="860" y="384" text-anchor="middle" font-size="11" fill="#fee2e2">OpenFeign • Resilience4J • Consumer</text>
+
+  <!-- Apache Kafka -->
+  <rect x="380" y="458" width="280" height="58" rx="10" fill="#d97706"/>
+  <text x="520" y="483" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Apache Kafka Broker (:9092)</text>
+  <text x="520" y="502" text-anchor="middle" font-size="11" fill="#fef3c7">Topic: student-events • Group: mini-marks-group</text>
+
+  <!-- Databases -->
+  <rect x="90" y="556" width="180" height="58" rx="14" fill="#334155"/>
+  <text x="180" y="581" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">MySQL</text>
+  <text x="180" y="599" text-anchor="middle" font-size="11" fill="#e2e8f0">mini_student_db</text>
+
+  <rect x="430" y="556" width="180" height="58" rx="14" fill="#334155"/>
+  <text x="520" y="581" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">MySQL</text>
+  <text x="520" y="599" text-anchor="middle" font-size="11" fill="#e2e8f0">mini_course_db</text>
+
+  <rect x="770" y="556" width="180" height="58" rx="14" fill="#334155"/>
+  <text x="860" y="581" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">MySQL</text>
+  <text x="860" y="599" text-anchor="middle" font-size="11" fill="#e2e8f0">mini_marks_db</text>
+
+  <!-- Client -> Gateway -->
+  <line x1="520" y1="136" x2="520" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Gateway <-> Eureka -->
+  <line x1="645" y1="206" x2="748" y2="206" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowDash)"/>
+  <text x="696" y="198" text-anchor="middle" font-size="11" fill="#475569">Discover</text>
+
+  <!-- Gateway -> Services -->
+  <path d="M 440 236 L 180 316" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="275" y="272" text-anchor="middle" font-size="11" fill="#1e293b">/api/students/**</text>
+
+  <line x1="520" y1="236" x2="520" y2="316" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="568" y="280" text-anchor="middle" font-size="11" fill="#1e293b">/api/courses/**</text>
+
+  <path d="M 600 236 L 860 316" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="765" y="272" text-anchor="middle" font-size="11" fill="#1e293b">/api/marks/**</text>
+
+  <!-- Eureka registration dashed lines -->
+  <line x1="865" y1="318" x2="865" y2="238" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowDash)"/>
+  <text x="902" y="282" font-size="10" fill="#64748b">Register</text>
+
+  <!-- OpenFeign + Resilience4J: Marks -> Course & Student -->
+  <line x1="740" y1="364" x2="642" y2="364" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="691" y="356" text-anchor="middle" font-size="10" fill="#1d4ed8">Feign + CB</text>
+
+  <path d="M 790 318 C 720 270, 320 270, 235 316" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowBlue)"/>
+  <text x="520" y="294" text-anchor="middle" font-size="10" fill="#1d4ed8">OpenFeign + Resilience4J</text>
+
+  <!-- Kafka Producer / Consumer -->
+  <path d="M 225 410 L 380 480" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+  <text x="275" y="458" text-anchor="middle" font-size="11" fill="#b45309">Publish Event</text>
+
+  <path d="M 660 480 L 815 410" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+  <text x="765" y="458" text-anchor="middle" font-size="11" fill="#b45309">Consume Event</text>
+
+  <!-- Services -> DBs -->
+  <line x1="180" y1="410" x2="180" y2="554" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="520" y1="410" x2="520" y2="456" stroke="#334155" stroke-width="0"/>
+  <path d="M 398 386 L 350 386 L 350 538 L 520 538 L 520 554" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="860" y1="410" x2="860" y2="554" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <text x="520" y="640" text-anchor="middle" font-size="11" fill="#64748b">Solid dark: HTTP/JDBC • Blue: OpenFeign + Resilience4J Circuit Breaker • Orange: Kafka Event Stream • Dashed gray: Eureka Discovery</text>
+</svg>

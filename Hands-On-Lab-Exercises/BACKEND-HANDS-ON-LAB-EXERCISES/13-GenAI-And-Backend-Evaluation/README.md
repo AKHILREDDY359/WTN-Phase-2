@@ -21,6 +21,8 @@ Covers GenAI-assisted backend exercises (Exercises 1–4) and the complete **Stu
 
 ## Architecture Diagram
 
+![Student Management Microservices Architecture](./architecture/architecture-diagram.svg)
+
 ```mermaid
 flowchart TD
     Client["Client / Postman"] --> GW["API Gateway (:8080)"]
