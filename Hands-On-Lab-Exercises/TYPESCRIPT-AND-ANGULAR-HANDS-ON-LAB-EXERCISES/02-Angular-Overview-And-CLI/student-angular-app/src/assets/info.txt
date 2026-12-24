@@ -1,0 +1,1 @@
+<!-- Place static images, icons, or JSON files in src/assets/ -->
