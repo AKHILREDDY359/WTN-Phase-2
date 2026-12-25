@@ -65,7 +65,7 @@ export function RegisterPage() {
           <Logo size={20} />
         </Link>
         <Link to="/" className="box-lbl lbl text-ink">
-          &larr; SHELF
+          &larr; HOME
         </Link>
       </div>
 

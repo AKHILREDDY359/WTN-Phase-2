@@ -1,10 +1,10 @@
 # MedCore — Hospital Management System Frontend
 
-React 18 + Vite + Tailwind CSS frontend for the **Hospital Management System** Capstone Project, designed in a warm archival paper (`#ECE8E0` / `#F3F0EA`), ink (`#141414`), and cobalt (`#1F3FB0`) editorial system with `Inter Tight` and `Newsreader` typography.
+React 18 + Vite + Tailwind CSS frontend for the **Hospital Management System** Capstone Project, styled in a crisp warm-paper (`#ECE8E0` / `#F3F0EA`), ink (`#141414`), and cobalt (`#1F3FB0`) editorial healthcare design system with `Inter Tight` and `Newsreader` typography.
 
 ## Features & Functional Modules
 
-- **Interactive Curved 3D Archive Shelf (`/`):** 12 hospital clinical folios arranged on a perspective-curved receding shelf driven by a single `requestAnimationFrame` loop. Includes drag/wheel/arrow navigation, hover lift, 3D cover tilt, giant halftone watermark typography (`CARE` / `CLINIC`), SVG paper grain, mask-slide captions, gliding ruler timeline, custom cobalt cursor on desktop, and a full-screen `clip-path` detail sheet with a 7-circle ragged SVG ink-blot poster reveal.
+- **Hospital Homepage (`/`):** Emergency/OPD top bar, clinical hero with live Today's Clinic Board, role-based workspace launchers (`Patient`, `Doctor`, `Admin`), hospital departments grid, doctors & OPD availability cards, 4-step patient journey, and 7-microservice architecture table.
 - **Patient Registration & Login (`/register`, `/login`):** Form validation, JWT session management (`Authorization: Bearer <token>`), and quick demo role access (`PATIENT`, `DOCTOR`, `ADMIN`).
 - **Console Overview (`/dashboard`):** Role-aware KPIs, recent appointments ledger, and live Kafka event log.
 - **Department Management (`/dashboard/departments`):** Wing overview, bed capacity, and Admin creation modal.

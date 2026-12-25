@@ -9,7 +9,7 @@ export function Logo({ size = 20, showSub = false }) {
       {showSub && (
         <>
           <span className="h-px w-7 bg-cobalt" />
-          <span className="lbl text-cobalt">CLINICAL ARCHIVE</span>
+          <span className="lbl text-cobalt">HOSPITAL MANAGEMENT</span>
         </>
       )}
     </div>

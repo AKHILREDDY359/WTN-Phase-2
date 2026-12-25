@@ -75,7 +75,7 @@ export function ConsoleLayout() {
         </div>
 
         <nav className="flex-1 overflow-y-auto px-4 py-5">
-          <p className="lbl mb-3 px-2 text-muted">ARCHIVE INDEX</p>
+          <p className="lbl mb-3 px-2 text-muted">HOSPITAL MODULES</p>
           <div className="divide-y divide-ink/10 border-y border-ink/15">
             {navItems.map(({ to, label, code, icon: Icon, end }) => (
               <NavLink
@@ -144,7 +144,7 @@ export function ConsoleLayout() {
               <Menu className="h-4 w-4" />
             </button>
             <Link to="/" className="hidden items-center gap-3 text-cobalt sm:flex">
-              <span className="lbl">ARCHIVE SHELF</span>
+              <span className="lbl">HOSPITAL HOME</span>
               <span className="h-px w-6 bg-cobalt" />
               <span className="lbl text-muted">MEDCORE.HEALTH</span>
             </Link>
@@ -152,7 +152,7 @@ export function ConsoleLayout() {
 
           <div className="relative flex items-center gap-3">
             <Link to="/" className="box-lbl lbl hidden text-ink sm:inline-flex">
-              3D SHELF
+              PORTAL HOME
             </Link>
 
             <button
