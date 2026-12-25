@@ -6,9 +6,11 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Clock,
   CreditCard,
   FileText,
   History,
+  Lock,
   Pill,
   ShieldCheck,
   Stethoscope,
@@ -21,32 +23,64 @@ import { Logo } from '../components/Logo';
 import { StatusBadge } from '../components/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { useHospitalData } from '../context/HospitalDataContext';
-import { MICROSERVICES_MAP } from '../data/mockData';
+
+const HIGHLIGHTS = [
+  {
+    icon: Clock,
+    title: 'Faster Patient Check-In',
+    desc: 'Digital registration and scheduled time slots eliminate long reception queues and duplicate paperwork.',
+  },
+  {
+    icon: Stethoscope,
+    title: 'Live Doctor Availability',
+    desc: 'Patients and front-desk staff see real-time consultation days, room numbers, and open OPD slots.',
+  },
+  {
+    icon: Pill,
+    title: 'Digital Prescriptions',
+    desc: 'Clear dosage schedules, meal instructions, and printable summaries available immediately after every visit.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Unified Billing & Receipts',
+    desc: 'Consultation and diagnostic charges populate automatically with instant UPI, Card, and NetBanking receipts.',
+  },
+  {
+    icon: History,
+    title: 'Complete Care Timeline',
+    desc: 'Every visit, vital reading, diagnosis, prescription, and payment stays organized in one patient record.',
+  },
+  {
+    icon: Lock,
+    title: 'Role-Based Privacy',
+    desc: 'Dedicated access levels ensure patients, doctors, and administrators see only the records meant for them.',
+  },
+];
 
 const FAQ_ITEMS = [
   {
-    q: 'How does the patient booking to prescription flow work?',
-    a: 'A patient registers and logs in with JWT authentication, searches available doctors by department and slot, books an appointment, receives an auto-generated invoice, and gets a digital prescription with vitals once the doctor completes the consultation.',
+    q: 'How does the appointment booking process work?',
+    a: 'Patients can register online, browse doctors by department, view open time slots, and book an appointment in seconds. The booking is confirmed immediately and an invoice is prepared automatically.',
   },
   {
-    q: 'What roles are supported by MedCore HMS?',
-    a: 'Role-based access control supports three roles: PATIENT (book appointments, view own EMR/Rx, pay bills, view history), DOCTOR (manage availability, complete consultations, issue prescriptions), and ADMIN (manage departments, staff, patients, and system operations).',
+    q: 'Can patients access prescriptions and medical history online?',
+    a: 'Yes. Once a doctor completes a consultation, the diagnosis, vitals, clinical notes, and digital prescription appear inside the patient’s Medical Records and Care Timeline.',
   },
   {
-    q: 'How are backend microservices organized?',
-    a: 'Seven independent Spring Boot microservices (AuthService, PatientService, DoctorService, AppointmentService, MedicalRecordService, BillingService, NotificationService) sit behind a Spring Cloud API Gateway (:8080) with Eureka Service Discovery (:8761).',
+    q: 'How do doctors manage their weekly schedules?',
+    a: 'Doctors and hospital administrators can toggle live availability and update consultation days or time slots anytime from the Doctors & Slots screen.',
   },
   {
-    q: 'What happens when a microservice is temporarily unavailable?',
-    a: 'AppointmentService uses OpenFeign with Spring Cloud LoadBalancer and Resilience4J circuit breakers to degrade gracefully with fallback responses instead of cascading failures.',
+    q: 'What payment options are supported for hospital bills?',
+    a: 'Pending invoices can be settled online using UPI, Credit/Debit Card, or NetBanking. Payment status and receipts update immediately across the billing ledger.',
   },
   {
-    q: 'How are notifications triggered in real time?',
-    a: 'Key domain events — patient.registered, appointment.booked, prescription.issued, and billing.payment.completed — are published to Apache Kafka and consumed by NotificationService.',
+    q: 'How is patient information protected?',
+    a: 'Every account uses secure sign-in and role-based access control so patients only see their own records, while doctors and administrators access clinical and operational workflows.',
   },
   {
-    q: 'Can I test the frontend without starting all backend services?',
-    a: 'Yes. All API requests route through src/api/client.js to /api (proxied to http://localhost:8080/api). When the gateway is offline, MedCore seamlessly runs in interactive Demo Mode.',
+    q: 'Can new hospital departments be added as we grow?',
+    a: 'Yes. Hospital administrators can add new departments with assigned department heads, wing locations, doctor counts, and bed capacities directly from the Departments page.',
   },
 ];
 
@@ -86,12 +120,12 @@ export function LandingPage() {
             <a href="#modules" className="transition hover:text-brand">Modules</a>
             <a href="#dashboard-preview" className="transition hover:text-brand">Dashboard</a>
             <a href="#billing" className="transition hover:text-brand">Billing</a>
-            <a href="#architecture" className="transition hover:text-brand">Architecture</a>
+            <a href="#benefits" className="transition hover:text-brand">Why MedCore</a>
             <a href="#faq" className="transition hover:text-brand">FAQ</a>
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <Link to="/login" className="hms-btn-outline h-[42px] hidden sm:inline-flex">
+            <Link to="/login" className="hms-btn-outline hidden h-[42px] sm:inline-flex">
               Sign In
             </Link>
             <button
@@ -110,7 +144,7 @@ export function LandingPage() {
         <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:py-20">
           <div>
             <span className="hms-eyebrow inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-brand-muted">
-              HOSPITAL MANAGEMENT SYSTEM (HMS)
+              HOSPITAL MANAGEMENT SYSTEM
             </span>
 
             <h1 className="mt-5 text-[34px] font-extrabold leading-[1.12] tracking-tight sm:text-[44px] lg:text-[50px]">
@@ -120,10 +154,10 @@ export function LandingPage() {
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-brand-muted">
               Unify patient registration, doctor availability, appointment booking,
               electronic medical records, prescriptions, and billing in one connected
-              platform powered by Spring Boot microservices.
+              hospital platform.
             </p>
 
-            {/* Social / System Proof Strip */}
+            {/* Care Team Proof Strip */}
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <div className="flex -space-x-2">
                 {['KM', 'AD', 'VK', 'MK', 'RI'].map((init, i) => (
@@ -138,23 +172,23 @@ export function LandingPage() {
                 ))}
               </div>
               <p className="text-sm font-semibold text-white">
-                {doctors.length} specialists · {departments.length} departments · {totalBeds} beds ready
+                {doctors.length} specialists · {departments.length} departments · {totalBeds} beds available
               </p>
             </div>
 
             <div className="mt-7 border-t border-white/15 pt-6">
               <div className="flex flex-wrap items-center gap-3">
                 {[
-                  { top: 'SPRING', bot: 'BOOT 3' },
-                  { top: 'MYSQL', bot: 'JPA DB' },
-                  { top: 'APACHE', bot: 'KAFKA' },
-                  { top: 'JWT', bot: 'RBAC' },
+                  { top: 'NABH', bot: 'READY' },
+                  { top: 'ABDM', bot: 'HEALTH ID' },
+                  { top: 'ISO', bot: '27001' },
+                  { top: '24/7', bot: 'SUPPORT' },
                 ].map((seal) => (
                   <div
                     key={seal.top}
-                    className="flex h-[54px] min-w-[68px] flex-col items-center justify-center rounded-[12px] bg-white px-2 text-center shadow-sm"
+                    className="flex h-[54px] min-w-[70px] flex-col items-center justify-center rounded-[12px] bg-white px-2.5 text-center shadow-sm"
                   >
-                    <span className="text-[10px] font-extrabold leading-tight text-navy">
+                    <span className="text-[10.5px] font-extrabold leading-tight text-navy">
                       {seal.top}
                     </span>
                     <span className="text-[9px] font-bold text-brand">{seal.bot}</span>
@@ -162,21 +196,21 @@ export function LandingPage() {
                 ))}
               </div>
               <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-brand-muted">
-                <span>★ Eureka Discovery</span>
-                <span>★ Resilience4J Circuit Breaker</span>
-                <span>★ API Gateway Security</span>
+                <span>★ Secure Role-Based Access</span>
+                <span>★ Instant Online Booking</span>
+                <span>★ Digital Prescriptions</span>
               </p>
             </div>
           </div>
 
           {/* Floating White Role Selector Card */}
           <div className="rounded-[18px] bg-white p-6 text-slate-900 shadow-card-lg sm:p-7">
-            <span className="hms-eyebrow text-brand">STEP 1 OF 2 · QUICK ACCESS</span>
+            <span className="hms-eyebrow text-brand">GET STARTED</span>
             <h2 className="mt-1.5 text-xl font-extrabold text-navy">
               Which workspace would you like to open?
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Launch instantly in interactive mode or sign in with your credentials.
+              Choose your hospital role below to jump straight into your dashboard.
             </p>
 
             <div className="mt-5 space-y-2.5">
@@ -277,7 +311,6 @@ export function LandingPage() {
             </p>
           </div>
 
-          {/* Browser-framed Mockup */}
           <div className="mt-10 overflow-hidden rounded-[20px] border border-brand-border bg-white shadow-card">
             <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
               <div className="flex items-center gap-1.5">
@@ -285,16 +318,15 @@ export function LandingPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </div>
-              <span className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-slate-500 border border-slate-200">
+              <span className="rounded-full border border-slate-200 bg-white px-4 py-1 text-xs font-semibold text-slate-500">
                 medcore.health/dashboard
               </span>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Live System
+                <span className="h-2 w-2 rounded-full bg-emerald-500" /> OPD Open
               </span>
             </div>
 
             <div className="grid lg:grid-cols-[210px_1fr]">
-              {/* Mini Sidebar */}
               <div className="hidden border-r border-slate-200 bg-slate-50/70 p-4 lg:block">
                 <p className="mb-3 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                   Menu
@@ -315,7 +347,6 @@ export function LandingPage() {
                 </div>
               </div>
 
-              {/* Preview Content */}
               <div className="p-6">
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {[
@@ -333,7 +364,7 @@ export function LandingPage() {
                 </div>
 
                 <div className="mt-6 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-                  <div className="rounded-[14px] border border-slate-200 overflow-hidden">
+                  <div className="overflow-hidden rounded-[14px] border border-slate-200">
                     <div className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-extrabold text-navy">
                       Today&rsquo;s Appointments
                     </div>
@@ -362,10 +393,7 @@ export function LandingPage() {
                               <span className="tabular-num text-brand">{pct}%</span>
                             </div>
                             <div className="h-2.5 w-full overflow-hidden rounded-full bg-brand-tint">
-                              <div
-                                className="h-full rounded-full bg-brand"
-                                style={{ width: `${pct}%` }}
-                              />
+                              <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
                             </div>
                           </div>
                         );
@@ -394,7 +422,7 @@ export function LandingPage() {
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-5">
           <div className="max-w-2xl">
-            <span className="hms-eyebrow text-brand">CASE STUDY WORKFLOW</span>
+            <span className="hms-eyebrow text-brand">PATIENT JOURNEY</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[38px]">
               From patient signup to digital prescription in 4 steps
             </h2>
@@ -405,7 +433,7 @@ export function LandingPage() {
               {
                 num: 1,
                 title: 'Register & Login',
-                desc: 'Patient registers online with demographics and allergies, authenticated by JWT tokens.',
+                desc: 'Create a secure patient account with contact details, blood group, and allergy notes.',
               },
               {
                 num: 2,
@@ -415,12 +443,12 @@ export function LandingPage() {
               {
                 num: 3,
                 title: 'Book Appointment',
-                desc: 'Reserve a slot instantly; Kafka notifies NotificationService and creates the invoice.',
+                desc: 'Reserve a preferred time slot instantly and receive immediate booking confirmation.',
               },
               {
                 num: 4,
                 title: 'EMR, Rx & Payment',
-                desc: 'Doctor adds diagnosis, vitals, and digital prescription. Patient pays and prints receipt.',
+                desc: 'Receive your digital prescription after consultation, pay online, and print your receipt.',
               },
             ].map((step) => (
               <div key={step.num} className="relative">
@@ -441,7 +469,6 @@ export function LandingPage() {
       {/* 6. Doctor OPD & Prescription Showcase (#EFF4FF) */}
       <section className="bg-brand-tint py-16 lg:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 lg:grid-cols-2">
-          {/* Mockup */}
           <div className="hms-card-blue overflow-hidden p-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
@@ -496,7 +523,7 @@ export function LandingPage() {
               {[
                 'Structured vitals (BP, Temperature, Pulse, SpO2)',
                 'One-click printable prescriptions with dosage schedules',
-                'Automatic Kafka prescription.issued notification event',
+                'Instant patient notification when a prescription is ready',
               ].map((pt) => (
                 <li key={pt} className="flex items-center gap-2.5">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
@@ -521,11 +548,11 @@ export function LandingPage() {
           <div>
             <span className="hms-eyebrow text-brand">COMPLETE HMS SUITE</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[36px]">
-              All 9 core hospital modules, built and connected
+              Every hospital module your team needs, connected
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-              Every module shares a unified JWT security model and consistent API contract —
-              nothing entered twice across reception, doctors, and billing.
+              Reception, doctors, and billing all work inside the same unified system —
+              so patient details never have to be typed twice.
             </p>
             <button
               type="button"
@@ -541,7 +568,7 @@ export function LandingPage() {
             <div className="mb-5 flex items-center justify-between border-b border-slate-200 pb-3.5">
               <span className="text-sm font-extrabold text-navy">MedCore · Modules Menu</span>
               <span className="rounded-full bg-brand-tint px-3 py-0.5 text-[11px] font-bold text-brand">
-                9 Functional Modules
+                9 Core Modules
               </span>
             </div>
             <div className="grid gap-6 sm:grid-cols-3">
@@ -550,7 +577,7 @@ export function LandingPage() {
                   group: 'Front Desk',
                   items: [
                     { name: 'Patient Registration', route: '/register', icon: UserPlus },
-                    { name: 'JWT Login & RBAC', route: '/login', icon: ShieldCheck },
+                    { name: 'Secure Sign In', route: '/login', icon: ShieldCheck },
                     { name: 'Appointment Booking', route: '/dashboard/appointments', icon: CalendarCheck },
                   ],
                 },
@@ -599,7 +626,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 8. Hospital Billing Feature Row (Healthray numbered blue circles) */}
+      {/* 8. Hospital Billing Feature Row */}
       <section id="billing" className="border-t border-slate-100 bg-white py-16">
         <div className="mx-auto max-w-[1200px] px-5">
           <span className="hms-eyebrow text-brand">BILLING &amp; PAYMENTS</span>
@@ -616,17 +643,17 @@ export function LandingPage() {
               {
                 num: 1,
                 title: 'Auto-generated OPD invoices',
-                desc: 'Every confirmed appointment immediately creates an itemized invoice in BillingService.',
+                desc: 'Every confirmed appointment immediately creates an itemized bill ready for settlement.',
               },
               {
                 num: 2,
                 title: 'UPI, Card & NetBanking support',
-                desc: 'Interactive payment settlement flips invoice status to PAID and records timestamps.',
+                desc: 'Flexible online payment options update invoice status to Paid and record timestamps.',
               },
               {
                 num: 3,
                 title: 'Linked receipts & audit trail',
-                desc: 'Settled payments appear automatically inside the patient’s chronological history.',
+                desc: 'Settled payments appear automatically inside the patient’s chronological care history.',
               },
             ].map((b) => (
               <div key={b.num} className="flex items-start gap-4">
@@ -643,35 +670,24 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 9. Backend Microservices Architecture (#EFF4FF) */}
-      <section id="architecture" className="bg-brand-tint py-16 lg:py-20">
+      {/* 9. Why Hospitals Choose MedCore (#EFF4FF) */}
+      <section id="benefits" className="bg-brand-tint py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-5">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <span className="hms-eyebrow text-brand">COMMON MICROSERVICES ARCHITECTURE</span>
-              <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[36px]">
-                7 Spring Boot Microservices
-              </h2>
-            </div>
-            <span className="rounded-full border border-brand-border bg-white px-3.5 py-1.5 text-xs font-bold text-navy">
-              Eureka :8761 · Gateway :8080 · Kafka :9092
-            </span>
+          <div className="max-w-2xl">
+            <span className="hms-eyebrow text-brand">WHY MEDCORE</span>
+            <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[36px]">
+              Designed for smooth hospital operations every day
+            </h2>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MICROSERVICES_MAP.map((svc) => (
-              <div key={svc.name} className="hms-card-blue p-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-extrabold text-navy">{svc.name}</span>
-                  <span className="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] font-extrabold text-brand">
-                    :{svc.port}
-                  </span>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">{svc.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3 text-[10px] font-bold">
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{svc.db}</span>
-                  <span className="rounded bg-emerald-50 px-2 py-0.5 text-emerald-700">{svc.topic}</span>
-                </div>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="hms-card-blue p-6">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-brand-tint text-brand">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 text-[16px] font-extrabold text-navy">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
               </div>
             ))}
           </div>
@@ -684,7 +700,7 @@ export function LandingPage() {
           <div>
             <span className="hms-eyebrow text-brand">FREQUENTLY ASKED QUESTIONS</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[34px]">
-              Architecture &amp; Usage Details
+              Common questions from patients &amp; staff
             </h2>
 
             <div className="mt-7 divide-y divide-slate-200 rounded-[18px] border border-slate-200 bg-white">
@@ -719,11 +735,11 @@ export function LandingPage() {
             <div className="sticky top-24 rounded-[18px] border border-brand-border bg-brand-tint p-6">
               <Users className="h-7 w-7 text-brand" />
               <h3 className="mt-3 text-lg font-extrabold text-navy">
-                Ready to explore the live console?
+                Need help getting started?
               </h3>
               <p className="mt-2 text-sm text-slate-600">
-                Try booking an appointment, editing doctor slots, issuing a prescription,
-                or settling an invoice in under a minute.
+                Open the hospital console to book appointments, check doctor availability,
+                view prescriptions, or manage billing.
               </p>
               <button
                 type="button"
@@ -744,11 +760,11 @@ export function LandingPage() {
       <section className="hero-navy-gradient py-16 text-center text-white">
         <div className="mx-auto max-w-2xl px-5">
           <h2 className="text-[30px] font-extrabold tracking-tight sm:text-[38px]">
-            Experience connected hospital operations
+            Ready for smoother hospital operations?
           </h2>
           <p className="mt-3 text-[16px] text-brand-muted">
-            Wipro TalentNext Phase 2 Capstone — End-to-End Hospital Management System with
-            React, Spring Cloud, MySQL, Apache Kafka &amp; Resilience4J.
+            Book appointments, manage doctors, issue digital prescriptions, and settle
+            bills from one reliable portal.
           </p>
           <button
             type="button"
@@ -766,7 +782,7 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5">
           <Logo size={28} />
           <p className="text-xs font-semibold text-slate-500">
-            © 2026 MedCore Hospital Management System · WTN Phase 2 Capstone
+            © 2026 MedCore Hospital Management System
           </p>
           <div className="flex gap-5 text-xs font-bold text-navy">
             <Link to="/login" className="hover:text-brand">Sign In</Link>

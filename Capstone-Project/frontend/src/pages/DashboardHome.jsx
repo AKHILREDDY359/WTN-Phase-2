@@ -158,7 +158,7 @@ export function DashboardHome() {
 
         <section className="hms-card flex flex-col">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-            <h2 className="text-sm font-extrabold text-navy">Kafka Event Stream</h2>
+            <h2 className="text-sm font-extrabold text-navy">Recent Activity</h2>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> LIVE
             </span>

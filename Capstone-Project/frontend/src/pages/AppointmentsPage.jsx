@@ -207,7 +207,7 @@ export function AppointmentsPage() {
         open={open}
         onClose={() => setOpen(false)}
         title="Book Appointment"
-        subtitle="Creates the booking and publishes appointment.booked via Kafka."
+        subtitle="Confirms the appointment slot and prepares the consultation invoice."
       >
         <form onSubmit={handleBook} className="space-y-4">
           {user?.role !== 'PATIENT' && (

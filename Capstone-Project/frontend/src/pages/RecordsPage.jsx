@@ -179,7 +179,7 @@ export function RecordsPage() {
         open={open}
         onClose={() => setOpen(false)}
         title="Add EMR & Digital Prescription"
-        subtitle="Publishes prescription.issued event to Kafka NotificationService."
+        subtitle="Saves the consultation summary and sends the prescription to the patient."
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleSubmit} className="space-y-4">

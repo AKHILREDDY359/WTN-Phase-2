@@ -103,7 +103,7 @@ export function ConsoleLayout() {
                 {user?.role}
               </span>
               <span className="text-[10px] font-bold text-emerald-700">
-                ● {authMode === 'live' ? 'LIVE API' : 'DEMO'}
+                ● {authMode === 'live' ? 'ONLINE' : 'ACTIVE'}
               </span>
             </div>
             <p className="mt-1 truncate text-sm font-extrabold text-navy">{user?.name}</p>
@@ -156,7 +156,7 @@ export function ConsoleLayout() {
               <div className="absolute right-0 top-12 z-50 w-80 rounded-[16px] border border-slate-200 bg-white p-4 shadow-card-lg">
                 <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-navy">
-                    Kafka Event Feed
+                    Recent Notifications
                   </span>
                   <button
                     type="button"

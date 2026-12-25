@@ -75,7 +75,7 @@ export function HospitalDataProvider({ children }) {
       status: 'ACTIVE',
     };
     setDepartments((prev) => [newDept, ...prev]);
-    pushEvent('doctor.department.created', `Department "${newDept.name}" created in ${newDept.wing}.`, 'info');
+    pushEvent('Department Added', `Department "${newDept.name}" created in ${newDept.wing}.`, 'info');
     if (authMode === 'live') {
       hmsApi.departments
         .create({ ...dept, doctorsCount: Number(dept.doctorsCount) || 1, activeBeds: Number(dept.activeBeds) || 10 })
@@ -93,7 +93,7 @@ export function HospitalDataProvider({ children }) {
         nextAvailable = !doc.available;
         const updated = { ...doc, available: nextAvailable };
         pushEvent(
-          'doctor.schedule.updated',
+          'Schedule Updated',
           `${doc.name} marked as ${updated.available ? 'Available' : 'Unavailable'}.`,
           updated.available ? 'success' : 'warning'
         );
@@ -111,7 +111,7 @@ export function HospitalDataProvider({ children }) {
     );
     const target = doctors.find((d) => d.id === doctorId);
     if (target) {
-      pushEvent('doctor.schedule.updated', `Updated schedule slots for ${target.name}.`, 'info');
+      pushEvent('Schedule Updated', `Updated consultation slots for ${target.name}.`, 'info');
     }
     if (authMode === 'live') {
       hmsApi.doctors.updateAvailability(doctorId, { days, slots }).catch(() => {});
@@ -135,7 +135,7 @@ export function HospitalDataProvider({ children }) {
       address: profile.address || 'Hyderabad',
     };
     setPatients((prev) => [newPatient, ...prev]);
-    pushEvent('patient.registered', `Patient ${newPatient.name} (${newPatient.id}) registered.`, 'success');
+    pushEvent('New Patient', `Patient ${newPatient.name} (${newPatient.id}) registered.`, 'success');
     if (authMode === 'live') {
       hmsApi.patients.create(newPatient).catch(() => {});
     }
@@ -177,12 +177,12 @@ export function HospitalDataProvider({ children }) {
     setInvoices((prev) => [newInvoice, ...prev]);
 
     pushEvent(
-      'appointment.booked',
+      'Appointment Confirmed',
       `Appointment ${newApt.id} booked for ${patientName} with ${doctor.name} (${date}, ${slot}).`,
       'info'
     );
     pushEvent(
-      'billing.invoice.generated',
+      'Invoice Generated',
       `Invoice ${newInvoice.id} (₹${newInvoice.total}) generated for ${newApt.id}.`,
       'warning'
     );
@@ -217,7 +217,7 @@ export function HospitalDataProvider({ children }) {
       prev.map((a) => (a.id === appointmentId ? { ...a, status } : a))
     );
     pushEvent(
-      'appointment.updated',
+      'Appointment Updated',
       `Appointment ${appointmentId} status changed to ${status}.`,
       status === 'CANCELLED' ? 'warning' : 'success'
     );
@@ -240,7 +240,7 @@ export function HospitalDataProvider({ children }) {
       );
     }
     pushEvent(
-      'prescription.issued',
+      'Prescription Ready',
       `Prescription ${newRecord.rxId} issued by ${newRecord.doctorName} for ${newRecord.patientName}.`,
       'success'
     );
@@ -266,7 +266,7 @@ export function HospitalDataProvider({ children }) {
     );
     if (targetInv) {
       pushEvent(
-        'billing.payment.completed',
+        'Payment Received',
         `Invoice ${invoiceId} (₹${targetInv.total}) paid via ${method}.`,
         'success'
       );

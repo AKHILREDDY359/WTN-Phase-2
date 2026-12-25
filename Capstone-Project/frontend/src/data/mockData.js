@@ -376,28 +376,28 @@ export const INITIAL_INVOICES = [
 export const INITIAL_NOTIFICATIONS = [
   {
     id: 'EVT-901',
-    topic: 'appointment.booked',
+    topic: 'Appointment Confirmed',
     message: 'Appointment APT-401 confirmed for Ananya Rao with Dr. Kavya Menon (2026-12-26, 10:30).',
     timestamp: '2 mins ago',
     severity: 'info',
   },
   {
     id: 'EVT-902',
-    topic: 'prescription.issued',
+    topic: 'Prescription Ready',
     message: 'Prescription RX-202 issued by Dr. Arjun Deshmukh for Karthik Reddy (EMR-302).',
     timestamp: '18 mins ago',
     severity: 'success',
   },
   {
     id: 'EVT-903',
-    topic: 'billing.invoice.generated',
-    message: 'Invoice INV-803 (₹1,450) generated for APT-401 via BillingService.',
+    topic: 'Invoice Generated',
+    message: 'Invoice INV-803 (₹1,450) generated for Appointment APT-401.',
     timestamp: '25 mins ago',
     severity: 'warning',
   },
   {
     id: 'EVT-904',
-    topic: 'billing.payment.completed',
+    topic: 'Payment Received',
     message: 'Payment received for INV-801 (₹740 via UPI) by Ananya Rao.',
     timestamp: '1 hour ago',
     severity: 'success',
@@ -431,12 +431,3 @@ export const DEMO_USERS = [
   },
 ];
 
-export const MICROSERVICES_MAP = [
-  { name: 'AuthService', port: 8081, db: 'hms_auth_db', topic: 'user.registered', summary: 'JWT issuance, login, refresh & RBAC' },
-  { name: 'PatientService', port: 8082, db: 'hms_patient_db', topic: 'patient.registered', summary: 'Profiles, demographics & patient history' },
-  { name: 'DoctorService', port: 8083, db: 'hms_doctor_db', topic: 'doctor.schedule.updated', summary: 'Profiles, departments & slot scheduling' },
-  { name: 'AppointmentService', port: 8084, db: 'hms_appointment_db', topic: 'appointment.booked', summary: 'Booking, OpenFeign & Resilience4J' },
-  { name: 'MedicalRecordService', port: 8085, db: 'hms_record_db', topic: 'prescription.issued', summary: 'EMR entries, vitals & prescriptions' },
-  { name: 'BillingService', port: 8086, db: 'hms_billing_db', topic: 'billing.payment.completed', summary: 'Invoices, fees & payment receipts' },
-  { name: 'NotificationService', port: 8087, db: 'Stateless', topic: 'Kafka Consumer', summary: 'Consumes events for patient/doctor alerts' },
-];

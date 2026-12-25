@@ -54,7 +54,7 @@ export function LoginPage() {
       </div>
 
       <div className="w-full max-w-md rounded-[20px] bg-white p-7 shadow-card-lg sm:p-8">
-        <span className="hms-eyebrow text-brand">JWT AUTHENTICATION</span>
+        <span className="hms-eyebrow text-brand">SECURE SIGN IN</span>
         <h1 className="mt-1.5 text-2xl font-extrabold text-navy">Sign in to MedCore</h1>
         <p className="mt-1 text-sm text-slate-500">
           Access your Patient, Doctor, or Admin hospital workspace.
