@@ -124,16 +124,17 @@ export function LandingPage() {
             <a href="#faq" className="transition hover:text-brand">FAQ</a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <Link to="/login" className="hms-btn-outline hidden h-[42px] sm:inline-flex">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Link to="/login" className="hms-btn-outline hidden h-[42px] whitespace-nowrap sm:inline-flex">
               Sign In
             </Link>
             <button
               type="button"
               onClick={() => openPortal('/dashboard', 'PATIENT')}
-              className="hms-btn-primary h-[42px]"
+              className="hms-btn-primary h-[40px] whitespace-nowrap px-3.5 text-xs sm:h-[42px] sm:px-5 sm:text-sm"
             >
-              Open Hospital Portal
+              <span className="sm:hidden">Open Portal</span>
+              <span className="hidden sm:inline">Open Hospital Portal</span>
             </button>
           </div>
         </div>

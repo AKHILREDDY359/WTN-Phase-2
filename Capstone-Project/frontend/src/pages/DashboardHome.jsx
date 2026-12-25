@@ -75,12 +75,12 @@ export function DashboardHome() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
-          <Link to="/dashboard/appointments" className="hms-btn-primary h-[42px]">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <Link to="/dashboard/appointments" className="hms-btn-primary h-[42px] whitespace-nowrap">
             {user?.role === 'DOCTOR' ? 'View Schedule' : 'Book Appointment'}
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/dashboard/doctors" className="hms-btn-outline h-[42px]">
+          <Link to="/dashboard/doctors" className="hms-btn-outline h-[42px] whitespace-nowrap">
             Find Doctors
           </Link>
         </div>
@@ -103,7 +103,7 @@ export function DashboardHome() {
       </div>
 
       {/* Appointments + Event Stream */}
-      <div className="grid gap-5 lg:grid-cols-[1.65fr_1fr]">
+      <div className="grid gap-5 xl:grid-cols-[1.8fr_1fr]">
         <section className="hms-card overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <h2 className="text-sm font-extrabold text-navy">Recent Appointments</h2>
@@ -115,31 +115,31 @@ export function DashboardHome() {
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-100 bg-slate-50 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">
-                  <th className="whitespace-nowrap px-4 py-3">ID</th>
-                  <th className="whitespace-nowrap px-4 py-3">Patient</th>
-                  <th className="whitespace-nowrap px-4 py-3">Doctor</th>
-                  <th className="whitespace-nowrap px-4 py-3">Schedule</th>
-                  <th className="whitespace-nowrap px-4 py-3">Status</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">ID</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Patient</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Doctor</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Schedule</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {myAppointments.slice(0, 5).map((apt) => (
                   <tr key={apt.id} className="transition hover:bg-brand-tint/40">
-                    <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-extrabold text-brand">
+                    <td className="tabular-num whitespace-nowrap px-3.5 py-3 font-extrabold text-brand">
                       {apt.id}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 font-bold text-navy">
+                    <td className="whitespace-nowrap px-3.5 py-3 font-bold text-navy">
                       {apt.patientName}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-slate-700">
+                    <td className="whitespace-nowrap px-3.5 py-3 text-slate-700">
                       <span className="font-semibold">{apt.doctorName}</span>
                       <span className="block text-[11px] text-slate-400">{apt.department}</span>
                     </td>
-                    <td className="tabular-num whitespace-nowrap px-4 py-3.5 text-slate-700">
+                    <td className="tabular-num whitespace-nowrap px-3.5 py-3 text-slate-700">
                       {apt.date}
                       <span className="block text-[11px] text-slate-400">{apt.slot}</span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5">
+                    <td className="whitespace-nowrap px-3.5 py-3">
                       <StatusBadge status={apt.status} />
                     </td>
                   </tr>

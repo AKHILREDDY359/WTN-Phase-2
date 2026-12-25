@@ -85,13 +85,13 @@ export function RecordsPage() {
           </p>
         </div>
 
-        <div className="no-print flex flex-wrap gap-2">
-          <button type="button" onClick={() => window.print()} className="hms-btn-outline h-[42px]">
+        <div className="no-print flex shrink-0 flex-wrap items-center gap-2">
+          <button type="button" onClick={() => window.print()} className="hms-btn-outline h-[42px] whitespace-nowrap">
             <Printer className="h-4 w-4" />
             Print Records
           </button>
           {canPrescribe && (
-            <button type="button" onClick={() => setOpen(true)} className="hms-btn-primary h-[42px]">
+            <button type="button" onClick={() => setOpen(true)} className="hms-btn-primary h-[42px] whitespace-nowrap">
               <FilePlus2 className="h-4 w-4" />
               New EMR &amp; Rx
             </button>
