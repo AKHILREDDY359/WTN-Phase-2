@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight } from 'lucide-react';
+import { AlertCircle, ArrowRight, ShieldCheck, Stethoscope, User } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../components/Logo';
@@ -43,36 +43,25 @@ export function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12 text-ink">
-      <div className="paper-grain" />
-
-      <div className="halftone-col" style={{ left: '3vw', top: '12vh' }}>
-        ACCESS
-      </div>
-      <div className="halftone-col" style={{ right: '3vw', top: '12vh' }}>
-        PORTAL
-      </div>
-
-      <div className="relative z-10 mb-8 flex w-full max-w-md items-center justify-between">
+    <div className="hero-navy-gradient flex min-h-screen flex-col items-center justify-center px-4 py-12">
+      <div className="mb-7 flex w-full max-w-md items-center justify-between">
         <Link to="/">
-          <Logo size={20} />
+          <Logo size={32} dark />
         </Link>
-        <Link to="/" className="box-lbl lbl text-ink">
-          &larr; HOME
+        <Link to="/" className="text-xs font-bold text-brand-muted hover:text-white">
+          &larr; Back to Home
         </Link>
       </div>
 
-      <div className="relative z-10 w-full max-w-md border border-ink bg-sheet p-8 shadow-[0_24px_50px_-28px_rgba(20,16,10,0.4)]">
-        <span className="lbl text-cobalt">JWT AUTHENTICATION / RBAC</span>
-        <h1 className="mt-2 font-sans text-3xl font-semibold tracking-tight text-cobalt">
-          Sign in to MedCore
-        </h1>
-        <p className="mt-1.5 font-serif text-sm italic text-muted">
-          Enter your hospital credentials to open your role-scoped clinical workspace.
+      <div className="w-full max-w-md rounded-[20px] bg-white p-7 shadow-card-lg sm:p-8">
+        <span className="hms-eyebrow text-brand">JWT AUTHENTICATION</span>
+        <h1 className="mt-1.5 text-2xl font-extrabold text-navy">Sign in to MedCore</h1>
+        <p className="mt-1 text-sm text-slate-500">
+          Access your Patient, Doctor, or Admin hospital workspace.
         </p>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 border border-vermilion bg-vermilion/5 px-3 py-2.5 text-xs text-vermilion">
+          <div className="mt-4 flex items-center gap-2 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -80,13 +69,13 @@ export function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="lbl mb-1.5 block text-ink" htmlFor="login-email">
+            <label className="mb-1.5 block text-xs font-bold text-navy" htmlFor="login-email">
               Email Address
             </label>
             <input
               id="login-email"
               type="email"
-              className="paper-input"
+              className="hms-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@medcore.health"
@@ -95,13 +84,13 @@ export function LoginPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink" htmlFor="login-password">
+            <label className="mb-1.5 block text-xs font-bold text-navy" htmlFor="login-password">
               Password
             </label>
             <input
               id="login-password"
               type="password"
-              className="paper-input"
+              className="hms-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 6 characters"
@@ -109,30 +98,47 @@ export function LoginPage() {
             />
           </div>
 
-          <button type="submit" disabled={loading} className="cobalt-btn h-11 w-full">
+          <button type="submit" disabled={loading} className="hms-btn-primary h-[48px] w-full">
             {loading ? 'Signing in...' : 'Sign In'}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
 
-        <div className="mt-7 border-t border-ink/20 pt-5">
-          <p className="lbl mb-3 text-muted">QUICK DEMO ROLES</p>
+        <div className="mt-7 border-t border-slate-100 pt-5">
+          <p className="mb-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            Quick Demo Access
+          </p>
           <div className="grid grid-cols-3 gap-2">
-            <button type="button" onClick={() => handleDemo('PATIENT')} className="cobalt-outline-btn h-9">
+            <button
+              type="button"
+              onClick={() => handleDemo('PATIENT')}
+              className="hms-btn-outline flex-col gap-1 py-2.5 text-xs"
+            >
+              <User className="h-4 w-4 text-brand" />
               Patient
             </button>
-            <button type="button" onClick={() => handleDemo('DOCTOR')} className="cobalt-outline-btn h-9">
+            <button
+              type="button"
+              onClick={() => handleDemo('DOCTOR')}
+              className="hms-btn-outline flex-col gap-1 py-2.5 text-xs"
+            >
+              <Stethoscope className="h-4 w-4 text-emerald-600" />
               Doctor
             </button>
-            <button type="button" onClick={() => handleDemo('ADMIN')} className="ink-btn h-9">
+            <button
+              type="button"
+              onClick={() => handleDemo('ADMIN')}
+              className="hms-btn-outline flex-col gap-1 py-2.5 text-xs"
+            >
+              <ShieldCheck className="h-4 w-4 text-indigo-600" />
               Admin
             </button>
           </div>
         </div>
 
-        <p className="mt-6 text-center font-serif text-sm text-muted">
+        <p className="mt-6 text-center text-xs text-slate-500">
           New patient?{' '}
-          <Link to="/register" className="font-medium text-cobalt underline underline-offset-4">
+          <Link to="/register" className="font-bold text-brand hover:underline">
             Register an account
           </Link>
         </p>

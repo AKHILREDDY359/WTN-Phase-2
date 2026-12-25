@@ -1,12 +1,12 @@
 # MedCore — Hospital Management System Frontend
 
-React 18 + Vite + Tailwind CSS frontend for the **Hospital Management System** Capstone Project, styled in a crisp warm-paper (`#ECE8E0` / `#F3F0EA`), ink (`#141414`), and cobalt (`#1F3FB0`) editorial healthcare design system with `Inter Tight` and `Newsreader` typography.
+React 18 + Vite + Tailwind CSS frontend for the **Hospital Management System** Capstone Project, built with a crisp clinical blue (`#0F68EA`), navy (`#1B3C74` / `#0D1B3E`), white (`#FFFFFF`), and soft ice-blue (`#EFF4FF`) healthcare design system using `Mulish` typography.
 
 ## Features & Functional Modules
 
-- **Hospital Homepage (`/`):** Emergency/OPD top bar, clinical hero with live Today's Clinic Board, role-based workspace launchers (`Patient`, `Doctor`, `Admin`), hospital departments grid, doctors & OPD availability cards, 4-step patient journey, and 7-microservice architecture table.
-- **Patient Registration & Login (`/register`, `/login`):** Form validation, JWT session management (`Authorization: Bearer <token>`), and quick demo role access (`PATIENT`, `DOCTOR`, `ADMIN`).
-- **Console Overview (`/dashboard`):** Role-aware KPIs, recent appointments ledger, and live Kafka event log.
+- **Hospital Homepage (`/`):** Sticky white header, deep-navy gradient hero with Quick Role Access card (`Patient Portal`, `Doctor Desk`, `Hospital Admin Console`), connected departments & bed capacity strip, browser-framed live dashboard preview, 4-step patient workflow, Doctor OPD & digital Rx showcase, 9-module directory, numbered billing highlights, 7-microservice architecture grid, expandable FAQ accordion, and final CTA banner.
+- **Patient Registration & Login (`/register`, `/login`):** Form validation, JWT session management (`Authorization: Bearer <token>`), and one-click demo role access (`PATIENT`, `DOCTOR`, `ADMIN`).
+- **Console Overview (`/dashboard`):** Role-aware KPIs, recent appointments table, and live Kafka event stream.
 - **Department Management (`/dashboard/departments`):** Wing overview, bed capacity, and Admin creation modal.
 - **Doctor Profiles & Availability Scheduling (`/dashboard/doctors`):** Search, department filter, availability toggle, and slot editor modal.
 - **Appointment Booking (`/dashboard/appointments`):** Doctor/date/slot booking, status filters, confirm/cancel actions, and auto-invoice generation.

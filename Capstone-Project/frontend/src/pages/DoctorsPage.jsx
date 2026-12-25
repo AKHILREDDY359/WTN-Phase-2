@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { CalendarClock, Clock, Search, Star } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from '../components/Modal';
@@ -50,29 +50,29 @@ export function DoctorsPage() {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="border-b border-ink pb-6">
-        <span className="lbl text-cobalt">FOLIO 03 / PROFILES &amp; SCHEDULING</span>
-        <h1 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.02em] text-cobalt sm:text-4xl">
+    <div className="space-y-6">
+      <div>
+        <span className="hms-eyebrow text-brand">DOCTOR PROFILES &amp; SCHEDULING</span>
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
           Doctors &amp; Availability
         </h1>
-        <p className="mt-1 font-serif text-base italic text-muted">
-          Search specialists by department, inspect consultation slots, and update weekly schedules.
+        <p className="mt-1 text-sm text-slate-500">
+          Search specialists, view live consultation slots, and manage weekly schedules.
         </p>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
-            className="paper-input pl-9"
+            className="hms-input pl-10"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by doctor name, department, or specialty..."
           />
         </div>
         <select
-          className="paper-input sm:w-56"
+          className="hms-input sm:w-56"
           value={selectedDept}
           onChange={(e) => setSelectedDept(e.target.value)}
         >
@@ -83,37 +83,41 @@ export function DoctorsPage() {
         </select>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {filtered.map((doc) => (
-          <article key={doc.id} className="paper-card paper-card-hover p-6">
-            <div className="flex items-start justify-between gap-3 border-b border-ink/15 pb-4">
+          <article key={doc.id} className="hms-card p-5">
+            <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="font-sans text-xl font-semibold text-ink">{doc.name}</h2>
-                <p className="mt-0.5 font-serif text-sm italic text-cobalt">
-                  {doc.specialization} — {doc.department}
+                <h2 className="text-lg font-extrabold text-navy">{doc.name}</h2>
+                <p className="text-xs font-bold text-brand">
+                  {doc.specialization} · {doc.department}
                 </p>
-                <p className="lbl mt-2 text-muted" style={{ fontSize: '9px' }}>
-                  {doc.qualification} · {doc.experienceYears} YRS · ROOM {doc.room}
+                <p className="mt-1 text-xs font-medium text-slate-500">
+                  {doc.qualification} · {doc.experienceYears} yrs exp · Room {doc.room}
                 </p>
               </div>
               <StatusBadge status={doc.available ? 'AVAILABLE' : 'UNAVAILABLE'} />
             </div>
 
-            <div className="tabular-num flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 py-3 text-xs">
-              <span className="font-semibold text-ink">FEE ₹{doc.consultationFee}</span>
-              <span className="text-muted">RATING {doc.rating} / 5.0</span>
-              <span className="lbl text-ink" style={{ fontSize: '9px' }}>{doc.days.join(' · ')}</span>
+            <div className="mt-4 flex flex-wrap items-center gap-4 border-y border-slate-100 py-3 text-xs font-bold">
+              <span className="inline-flex items-center gap-1 text-navy">
+                <Star className="h-3.5 w-3.5 fill-star text-star" /> {doc.rating}
+              </span>
+              <span className="text-slate-500">
+                Fee: <span className="text-navy">₹{doc.consultationFee}</span>
+              </span>
+              <span className="text-slate-500">Days: {doc.days.join(', ')}</span>
             </div>
 
-            <div className="mt-4">
-              <p className="lbl mb-2 text-muted" style={{ fontSize: '9px' }}>
-                AVAILABLE SLOTS
+            <div className="mt-3.5">
+              <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">
+                <Clock className="h-3 w-3" /> Available Slots
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {doc.slots.map((slot) => (
                   <span
                     key={slot}
-                    className="tabular-num border border-ink/30 bg-paper px-2.5 py-1 text-[11px] font-medium text-ink"
+                    className="tabular-num rounded-[8px] border border-brand-border bg-brand-tint px-2.5 py-1 text-[11px] font-bold text-navy"
                   >
                     {slot}
                   </span>
@@ -126,9 +130,9 @@ export function DoctorsPage() {
                 type="button"
                 disabled={!doc.available}
                 onClick={() => navigate(`/dashboard/appointments?doctor=${doc.id}`)}
-                className="cobalt-btn h-9 px-4"
+                className="hms-btn-primary h-9 px-4 text-xs"
               >
-                Book Slot
+                Book Appointment
               </button>
 
               {canManage && (
@@ -136,16 +140,17 @@ export function DoctorsPage() {
                   <button
                     type="button"
                     onClick={() => openScheduleModal(doc)}
-                    className="cobalt-outline-btn h-9 px-3.5"
+                    className="hms-btn-outline h-9 px-3.5 text-xs"
                   >
+                    <CalendarClock className="h-3.5 w-3.5" />
                     Edit Schedule
                   </button>
                   <button
                     type="button"
                     onClick={() => toggleDoctorAvailability(doc.id)}
-                    className="ink-btn h-9 px-3.5"
+                    className="hms-btn-outline h-9 px-3.5 text-xs"
                   >
-                    {doc.available ? 'Mark Away' : 'Mark Available'}
+                    {doc.available ? 'Set Unavailable' : 'Set Available'}
                   </button>
                 </>
               )}
@@ -154,7 +159,7 @@ export function DoctorsPage() {
         ))}
 
         {filtered.length === 0 && (
-          <div className="paper-card col-span-full p-12 text-center font-serif italic text-muted">
+          <div className="hms-card col-span-full p-10 text-center text-sm text-slate-400">
             No doctors match your current filter.
           </div>
         )}
@@ -168,17 +173,17 @@ export function DoctorsPage() {
       >
         <div className="space-y-5">
           <div>
-            <p className="lbl mb-2 text-ink">Consultation Days</p>
+            <p className="mb-2 text-xs font-bold text-navy">Consultation Days</p>
             <div className="flex flex-wrap gap-2">
               {ALL_DAYS.map((day) => (
                 <button
                   key={day}
                   type="button"
                   onClick={() => toggleItem(editDays, setEditDays, day)}
-                  className={`border px-3.5 py-1.5 lbl transition ${
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
                     editDays.includes(day)
-                      ? 'border-cobalt bg-cobalt text-sheet'
-                      : 'border-ink/30 bg-paper text-ink'
+                      ? 'border-brand bg-brand text-white'
+                      : 'border-slate-200 bg-white text-slate-600'
                   }`}
                 >
                   {day}
@@ -188,17 +193,17 @@ export function DoctorsPage() {
           </div>
 
           <div>
-            <p className="lbl mb-2 text-ink">Time Slots</p>
+            <p className="mb-2 text-xs font-bold text-navy">Time Slots</p>
             <div className="flex flex-wrap gap-2">
               {ALL_SLOTS.map((slot) => (
                 <button
                   key={slot}
                   type="button"
                   onClick={() => toggleItem(editSlots, setEditSlots, slot)}
-                  className={`tabular-num border px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`tabular-num rounded-[8px] border px-3 py-1.5 text-xs font-bold transition ${
                     editSlots.includes(slot)
-                      ? 'border-cobalt bg-cobalt text-sheet'
-                      : 'border-ink/30 bg-paper text-ink'
+                      ? 'border-brand bg-brand text-white'
+                      : 'border-slate-200 bg-white text-slate-600'
                   }`}
                 >
                   {slot}
@@ -208,10 +213,10 @@ export function DoctorsPage() {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setEditingDoc(null)} className="ink-btn h-10 px-4">
+            <button type="button" onClick={() => setEditingDoc(null)} className="hms-btn-outline h-10">
               Cancel
             </button>
-            <button type="button" onClick={saveSchedule} className="cobalt-btn h-10 px-5">
+            <button type="button" onClick={saveSchedule} className="hms-btn-primary h-10">
               Save Schedule
             </button>
           </div>

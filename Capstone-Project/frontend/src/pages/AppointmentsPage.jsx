@@ -67,36 +67,36 @@ export function AppointmentsPage() {
     });
 
     if (created) {
-      setBanner(`Appointment ${created.id} confirmed with ${created.doctorName}. Invoice automatically created.`);
+      setBanner(`Appointment ${created.id} booked with ${created.doctorName} & invoice generated.`);
       setReason('');
       setOpen(false);
     }
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-ink pb-6 sm:flex-row sm:items-end">
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="lbl text-cobalt">FOLIO 04 / BOOKING DESK</span>
-          <h1 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.02em] text-cobalt sm:text-4xl">
+          <span className="hms-eyebrow text-brand">APPOINTMENT BOOKING</span>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
             Appointments
           </h1>
-          <p className="mt-1 font-serif text-base italic text-muted">
-            Reserve consultation slots, track status, and trigger automated billing invoices.
+          <p className="mt-1 text-sm text-slate-500">
+            Schedule consultations, track status, and auto-generate billing invoices.
           </p>
         </div>
-        <button type="button" onClick={() => setOpen(true)} className="cobalt-btn h-10 px-5">
-          <CalendarPlus className="h-3.5 w-3.5" />
+        <button type="button" onClick={() => setOpen(true)} className="hms-btn-primary h-[42px]">
+          <CalendarPlus className="h-4 w-4" />
           Book Appointment
         </button>
       </div>
 
       {banner && (
-        <div className="flex items-center justify-between gap-3 border border-sage bg-sage/5 px-4 py-3 text-xs text-sage">
-          <span className="inline-flex items-center gap-2 font-medium">
+        <div className="flex items-center justify-between gap-3 rounded-[12px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-700">
+          <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" /> {banner}
           </span>
-          <button type="button" onClick={() => setBanner('')} className="lbl underline">
+          <button type="button" onClick={() => setBanner('')} className="underline">
             Dismiss
           </button>
         </div>
@@ -108,54 +108,51 @@ export function AppointmentsPage() {
             key={st}
             type="button"
             onClick={() => setFilter(st)}
-            className={`lbl border px-3.5 py-2 transition ${
+            className={`rounded-full border px-4 py-1.5 text-xs font-bold transition ${
               filter === st
-                ? 'border-cobalt bg-cobalt text-sheet'
-                : 'border-ink/25 bg-sheet text-ink hover:border-cobalt'
+                ? 'border-brand bg-brand text-white'
+                : 'border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand'
             }`}
-            style={{ fontSize: '9.5px' }}
           >
             {st}
           </button>
         ))}
       </div>
 
-      <section className="paper-card">
+      <section className="hms-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-ink/15 bg-cream/60 lbl text-muted" style={{ fontSize: '9px' }}>
+              <tr className="border-b border-slate-100 bg-slate-50 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">
                 <th className="whitespace-nowrap px-4 py-3">ID</th>
                 <th className="whitespace-nowrap px-4 py-3">Patient</th>
                 <th className="whitespace-nowrap px-4 py-3">Doctor</th>
-                <th className="whitespace-nowrap px-4 py-3">Date / Slot</th>
+                <th className="whitespace-nowrap px-4 py-3">Date &amp; Slot</th>
                 <th className="whitespace-nowrap px-4 py-3">Reason</th>
                 <th className="whitespace-nowrap px-4 py-3">Fee</th>
                 <th className="whitespace-nowrap px-4 py-3">Status</th>
                 <th className="whitespace-nowrap px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink/10">
+            <tbody className="divide-y divide-slate-100">
               {visibleAppointments.map((apt) => (
-                <tr key={apt.id} className="transition hover:bg-cream/50">
-                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-semibold text-cobalt">
+                <tr key={apt.id} className="transition hover:bg-brand-tint/40">
+                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-extrabold text-brand">
                     {apt.id}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 font-medium text-ink">
+                  <td className="whitespace-nowrap px-4 py-3.5 font-bold text-navy">
                     {apt.patientName}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-ink">
-                    {apt.doctorName}
-                    <span className="block font-serif text-xs italic text-muted">{apt.department}</span>
+                  <td className="whitespace-nowrap px-4 py-3.5 text-slate-700">
+                    <span className="font-semibold">{apt.doctorName}</span>
+                    <span className="block text-[11px] text-slate-400">{apt.department}</span>
                   </td>
-                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 text-ink">
+                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 text-slate-700">
                     {apt.date}
-                    <span className="block text-[10.5px] text-muted">{apt.slot}</span>
+                    <span className="block text-[11px] text-slate-400">{apt.slot}</span>
                   </td>
-                  <td className="max-w-[200px] truncate px-4 py-3.5 font-serif text-[13px] text-ink/85">
-                    {apt.reason}
-                  </td>
-                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-semibold text-ink">
+                  <td className="max-w-[200px] truncate px-4 py-3.5 text-slate-600">{apt.reason}</td>
+                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-bold text-navy">
                     ₹{apt.fee}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
@@ -167,8 +164,7 @@ export function AppointmentsPage() {
                         <button
                           type="button"
                           onClick={() => updateAppointmentStatus(apt.id, 'CONFIRMED')}
-                          className="lbl border border-cobalt px-2.5 py-1 text-cobalt hover:bg-cobalt hover:text-sheet"
-                          style={{ fontSize: '9px' }}
+                          className="rounded-lg bg-brand-tint px-2.5 py-1 text-[11px] font-bold text-brand hover:bg-brand hover:text-white"
                         >
                           Confirm
                         </button>
@@ -177,8 +173,7 @@ export function AppointmentsPage() {
                         <button
                           type="button"
                           onClick={() => navigate(`/dashboard/records?apt=${apt.id}`)}
-                          className="lbl border border-sage px-2.5 py-1 text-sage hover:bg-sage hover:text-sheet"
-                          style={{ fontSize: '9px' }}
+                          className="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white"
                         >
                           Prescribe
                         </button>
@@ -187,8 +182,7 @@ export function AppointmentsPage() {
                         <button
                           type="button"
                           onClick={() => updateAppointmentStatus(apt.id, 'CANCELLED')}
-                          className="lbl border border-vermilion px-2.5 py-1 text-vermilion hover:bg-vermilion hover:text-sheet"
-                          style={{ fontSize: '9px' }}
+                          className="rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-600 hover:text-white"
                         >
                           Cancel
                         </button>
@@ -199,8 +193,8 @@ export function AppointmentsPage() {
               ))}
               {visibleAppointments.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center font-serif italic text-muted">
-                    No appointments found for this filter.
+                  <td colSpan={8} className="px-4 py-10 text-center text-slate-400">
+                    No appointments found for the selected filter.
                   </td>
                 </tr>
               )}
@@ -218,9 +212,9 @@ export function AppointmentsPage() {
         <form onSubmit={handleBook} className="space-y-4">
           {user?.role !== 'PATIENT' && (
             <div>
-              <label className="lbl mb-1.5 block text-ink">Patient</label>
+              <label className="mb-1.5 block text-xs font-bold text-navy">Patient</label>
               <select
-                className="paper-input"
+                className="hms-input"
                 value={patientId}
                 onChange={(e) => setPatientId(e.target.value)}
               >
@@ -234,9 +228,9 @@ export function AppointmentsPage() {
           )}
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Available Doctor</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Select Available Doctor</label>
             <select
-              className="paper-input"
+              className="hms-input"
               value={doctorId}
               onChange={(e) => {
                 setDoctorId(e.target.value);
@@ -256,18 +250,18 @@ export function AppointmentsPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="lbl mb-1.5 block text-ink">Date</label>
+              <label className="mb-1.5 block text-xs font-bold text-navy">Date</label>
               <input
                 type="date"
-                className="paper-input"
+                className="hms-input"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
               />
             </div>
             <div>
-              <label className="lbl mb-1.5 block text-ink">Slot</label>
-              <select className="paper-input" value={slot} onChange={(e) => setSlot(e.target.value)}>
+              <label className="mb-1.5 block text-xs font-bold text-navy">Time Slot</label>
+              <select className="hms-input" value={slot} onChange={(e) => setSlot(e.target.value)}>
                 {(selectedDoctor?.slots || ['10:00']).map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
@@ -276,10 +270,10 @@ export function AppointmentsPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Reason for Visit</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Reason for Visit</label>
             <textarea
               rows={3}
-              className="paper-input"
+              className="hms-input"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Briefly describe symptoms or follow-up reason..."
@@ -287,18 +281,18 @@ export function AppointmentsPage() {
             />
           </div>
 
-          <div className="flex items-center justify-between border border-ink/20 bg-paper px-4 py-3 text-xs">
-            <span className="lbl text-muted">CONSULTATION FEE</span>
-            <span className="tabular-num font-sans text-base font-semibold text-cobalt">
+          <div className="flex items-center justify-between rounded-[12px] border border-brand-border bg-brand-tint px-4 py-3 text-xs">
+            <span className="font-bold text-navy">Consultation Fee</span>
+            <span className="tabular-num text-base font-extrabold text-brand">
               ₹{selectedDoctor?.consultationFee ?? 0}
             </span>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setOpen(false)} className="ink-btn h-10 px-4">
+          <div className="flex justify-end gap-2 pt-1">
+            <button type="button" onClick={() => setOpen(false)} className="hms-btn-outline h-10">
               Cancel
             </button>
-            <button type="submit" className="cobalt-btn h-10 px-5">
+            <button type="submit" className="hms-btn-primary h-10">
               Confirm Booking
             </button>
           </div>

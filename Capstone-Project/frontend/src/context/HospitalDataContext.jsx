@@ -1,4 +1,6 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { hmsApi } from '../api/client';
+import { useAuth } from './AuthContext';
 import {
   INITIAL_APPOINTMENTS,
   INITIAL_DEPARTMENTS,
@@ -12,6 +14,7 @@ import {
 const HospitalDataContext = createContext(null);
 
 export function HospitalDataProvider({ children }) {
+  const { authMode, isAuthenticated } = useAuth();
   const [departments, setDepartments] = useState(INITIAL_DEPARTMENTS);
   const [doctors, setDoctors] = useState(INITIAL_DOCTORS);
   const [patients, setPatients] = useState(INITIAL_PATIENTS);
@@ -19,6 +22,38 @@ export function HospitalDataProvider({ children }) {
   const [records, setRecords] = useState(INITIAL_RECORDS);
   const [invoices, setInvoices] = useState(INITIAL_INVOICES);
   const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+
+  useEffect(() => {
+    if (!isAuthenticated || authMode !== 'live') return;
+    let active = true;
+
+    async function hydrateFromBackend() {
+      const results = await Promise.allSettled([
+        hmsApi.departments.list(),
+        hmsApi.doctors.list(),
+        hmsApi.patients.list(),
+        hmsApi.appointments.list(),
+        hmsApi.records.list(),
+        hmsApi.billing.list(),
+        hmsApi.notifications.list(),
+      ]);
+      if (!active) return;
+
+      const [deptRes, docRes, patRes, aptRes, recRes, invRes, notifRes] = results;
+      if (deptRes.status === 'fulfilled' && Array.isArray(deptRes.value)) setDepartments(deptRes.value);
+      if (docRes.status === 'fulfilled' && Array.isArray(docRes.value)) setDoctors(docRes.value);
+      if (patRes.status === 'fulfilled' && Array.isArray(patRes.value)) setPatients(patRes.value);
+      if (aptRes.status === 'fulfilled' && Array.isArray(aptRes.value)) setAppointments(aptRes.value);
+      if (recRes.status === 'fulfilled' && Array.isArray(recRes.value)) setRecords(recRes.value);
+      if (invRes.status === 'fulfilled' && Array.isArray(invRes.value)) setInvoices(invRes.value);
+      if (notifRes.status === 'fulfilled' && Array.isArray(notifRes.value)) setNotifications(notifRes.value);
+    }
+
+    hydrateFromBackend();
+    return () => {
+      active = false;
+    };
+  }, [authMode, isAuthenticated]);
 
   const pushEvent = (topic, message, severity = 'info') => {
     const newEvt = {
@@ -41,14 +76,22 @@ export function HospitalDataProvider({ children }) {
     };
     setDepartments((prev) => [newDept, ...prev]);
     pushEvent('doctor.department.created', `Department "${newDept.name}" created in ${newDept.wing}.`, 'info');
+    if (authMode === 'live') {
+      hmsApi.departments
+        .create({ ...dept, doctorsCount: Number(dept.doctorsCount) || 1, activeBeds: Number(dept.activeBeds) || 10 })
+        .then((saved) => setDepartments((prev) => prev.map((d) => (d.id === newDept.id ? saved : d))))
+        .catch(() => {});
+    }
     return newDept;
   };
 
   const toggleDoctorAvailability = (doctorId) => {
+    let nextAvailable = true;
     setDoctors((prev) =>
       prev.map((doc) => {
         if (doc.id !== doctorId) return doc;
-        const updated = { ...doc, available: !doc.available };
+        nextAvailable = !doc.available;
+        const updated = { ...doc, available: nextAvailable };
         pushEvent(
           'doctor.schedule.updated',
           `${doc.name} marked as ${updated.available ? 'Available' : 'Unavailable'}.`,
@@ -57,6 +100,9 @@ export function HospitalDataProvider({ children }) {
         return updated;
       })
     );
+    if (authMode === 'live') {
+      hmsApi.doctors.updateAvailability(doctorId, { available: nextAvailable }).catch(() => {});
+    }
   };
 
   const updateDoctorSlots = (doctorId, days, slots) => {
@@ -66,6 +112,9 @@ export function HospitalDataProvider({ children }) {
     const target = doctors.find((d) => d.id === doctorId);
     if (target) {
       pushEvent('doctor.schedule.updated', `Updated schedule slots for ${target.name}.`, 'info');
+    }
+    if (authMode === 'live') {
+      hmsApi.doctors.updateAvailability(doctorId, { days, slots }).catch(() => {});
     }
   };
 
@@ -87,6 +136,9 @@ export function HospitalDataProvider({ children }) {
     };
     setPatients((prev) => [newPatient, ...prev]);
     pushEvent('patient.registered', `Patient ${newPatient.name} (${newPatient.id}) registered.`, 'success');
+    if (authMode === 'live') {
+      hmsApi.patients.create(newPatient).catch(() => {});
+    }
   };
 
   const bookAppointment = ({ patientId, patientName, doctorId, date, slot, reason }) => {
@@ -134,6 +186,29 @@ export function HospitalDataProvider({ children }) {
       `Invoice ${newInvoice.id} (₹${newInvoice.total}) generated for ${newApt.id}.`,
       'warning'
     );
+
+    if (authMode === 'live') {
+      hmsApi.appointments
+        .book({
+          patientId,
+          patientName,
+          doctorId: doctor.id,
+          doctorName: doctor.name,
+          department: doctor.department,
+          date,
+          slot,
+          reason,
+          fee: doctor.consultationFee,
+        })
+        .then((saved) => {
+          setAppointments((prev) => prev.map((a) => (a.id === newApt.id ? saved : a)));
+          return hmsApi.billing.list();
+        })
+        .then((liveInvoices) => {
+          if (Array.isArray(liveInvoices)) setInvoices(liveInvoices);
+        })
+        .catch(() => {});
+    }
     return newApt;
   };
 
@@ -141,7 +216,14 @@ export function HospitalDataProvider({ children }) {
     setAppointments((prev) =>
       prev.map((a) => (a.id === appointmentId ? { ...a, status } : a))
     );
-    pushEvent('appointment.updated', `Appointment ${appointmentId} status changed to ${status}.`, status === 'CANCELLED' ? 'warning' : 'success');
+    pushEvent(
+      'appointment.updated',
+      `Appointment ${appointmentId} status changed to ${status}.`,
+      status === 'CANCELLED' ? 'warning' : 'success'
+    );
+    if (authMode === 'live') {
+      hmsApi.appointments.updateStatus(appointmentId, status).catch(() => {});
+    }
   };
 
   const addMedicalRecord = (entry) => {
@@ -162,6 +244,12 @@ export function HospitalDataProvider({ children }) {
       `Prescription ${newRecord.rxId} issued by ${newRecord.doctorName} for ${newRecord.patientName}.`,
       'success'
     );
+    if (authMode === 'live') {
+      hmsApi.records
+        .create(entry)
+        .then((saved) => setRecords((prev) => prev.map((r) => (r.id === newRecord.id ? saved : r))))
+        .catch(() => {});
+    }
     return newRecord;
   };
 
@@ -182,6 +270,12 @@ export function HospitalDataProvider({ children }) {
         `Invoice ${invoiceId} (₹${targetInv.total}) paid via ${method}.`,
         'success'
       );
+    }
+    if (authMode === 'live') {
+      hmsApi.billing
+        .pay(invoiceId, method)
+        .then((saved) => setInvoices((prev) => prev.map((inv) => (inv.id === invoiceId ? saved : inv))))
+        .catch(() => {});
     }
   };
 

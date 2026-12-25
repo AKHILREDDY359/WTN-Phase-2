@@ -57,29 +57,25 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12 text-ink">
-      <div className="paper-grain" />
-
-      <div className="relative z-10 mb-8 flex w-full max-w-xl items-center justify-between">
+    <div className="hero-navy-gradient flex min-h-screen flex-col items-center justify-center px-4 py-12">
+      <div className="mb-7 flex w-full max-w-xl items-center justify-between">
         <Link to="/">
-          <Logo size={20} />
+          <Logo size={32} dark />
         </Link>
-        <Link to="/" className="box-lbl lbl text-ink">
-          &larr; HOME
+        <Link to="/" className="text-xs font-bold text-brand-muted hover:text-white">
+          &larr; Back to Home
         </Link>
       </div>
 
-      <div className="relative z-10 w-full max-w-xl border border-ink bg-sheet p-8 shadow-[0_24px_50px_-28px_rgba(20,16,10,0.4)]">
-        <span className="lbl text-cobalt">MODULE 01 / PATIENT ONBOARDING</span>
-        <h1 className="mt-2 font-sans text-3xl font-semibold tracking-tight text-cobalt">
-          Patient Registration
-        </h1>
-        <p className="mt-1.5 font-serif text-sm italic text-muted">
-          Create your record once to book consultations, access EMR notes, and settle invoices.
+      <div className="w-full max-w-xl rounded-[20px] bg-white p-7 shadow-card-lg sm:p-8">
+        <span className="hms-eyebrow text-brand">PATIENT REGISTRATION</span>
+        <h1 className="mt-1.5 text-2xl font-extrabold text-navy">Create your patient account</h1>
+        <p className="mt-1 text-sm text-slate-500">
+          Register once to search available doctors, book visits, and access digital prescriptions.
         </p>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 border border-vermilion bg-vermilion/5 px-3 py-2.5 text-xs text-vermilion">
+          <div className="mt-4 flex items-center gap-2 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-semibold text-rose-700">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -87,10 +83,10 @@ export function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label className="lbl mb-1.5 block text-ink">Full Name *</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Full Name *</label>
             <input
               name="name"
-              className="paper-input"
+              className="hms-input"
               value={form.name}
               onChange={handleChange}
               placeholder="e.g. Ananya Rao"
@@ -99,11 +95,11 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Email *</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Email *</label>
             <input
               name="email"
               type="email"
-              className="paper-input"
+              className="hms-input"
               value={form.email}
               onChange={handleChange}
               placeholder="you@example.com"
@@ -112,10 +108,10 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Phone *</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Phone *</label>
             <input
               name="phone"
-              className="paper-input"
+              className="hms-input"
               value={form.phone}
               onChange={handleChange}
               placeholder="+91 98480 00000"
@@ -124,13 +120,13 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Age</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Age</label>
             <input
               name="age"
               type="number"
               min="1"
               max="120"
-              className="paper-input"
+              className="hms-input"
               value={form.age}
               onChange={handleChange}
               placeholder="28"
@@ -138,8 +134,8 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Gender</label>
-            <select name="gender" className="paper-input" value={form.gender} onChange={handleChange}>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Gender</label>
+            <select name="gender" className="hms-input" value={form.gender} onChange={handleChange}>
               <option value="Female">Female</option>
               <option value="Male">Male</option>
               <option value="Other">Other</option>
@@ -147,10 +143,10 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Blood Group</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Blood Group</label>
             <select
               name="bloodGroup"
-              className="paper-input"
+              className="hms-input"
               value={form.bloodGroup}
               onChange={handleChange}
             >
@@ -161,10 +157,10 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <label className="lbl mb-1.5 block text-ink">Known Allergies</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Known Allergies</label>
             <input
               name="allergies"
-              className="paper-input"
+              className="hms-input"
               value={form.allergies}
               onChange={handleChange}
               placeholder="None / Penicillin"
@@ -172,11 +168,11 @@ export function RegisterPage() {
           </div>
 
           <div className="sm:col-span-2">
-            <label className="lbl mb-1.5 block text-ink">Password *</label>
+            <label className="mb-1.5 block text-xs font-bold text-navy">Password *</label>
             <input
               name="password"
               type="password"
-              className="paper-input"
+              className="hms-input"
               value={form.password}
               onChange={handleChange}
               placeholder="Minimum 6 characters"
@@ -185,16 +181,16 @@ export function RegisterPage() {
           </div>
 
           <div className="sm:col-span-2 pt-2">
-            <button type="submit" disabled={loading} className="cobalt-btn h-11 w-full">
-              {loading ? 'Registering...' : 'Register & Open Workspace'}
+            <button type="submit" disabled={loading} className="hms-btn-primary h-[48px] w-full">
+              {loading ? 'Registering...' : 'Register & Open Dashboard'}
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </form>
 
-        <p className="mt-6 text-center font-serif text-sm text-muted">
+        <p className="mt-6 text-center text-xs text-slate-500">
           Already registered?{' '}
-          <Link to="/login" className="font-medium text-cobalt underline underline-offset-4">
+          <Link to="/login" className="font-bold text-brand hover:underline">
             Sign in here
           </Link>
         </p>

@@ -27,15 +27,15 @@ export function ConsoleLayout() {
   const [notifOpen, setNotifOpen] = useState(false);
 
   const navItems = [
-    { to: '/dashboard', label: 'Overview', code: '01', icon: LayoutDashboard, end: true },
-    { to: '/dashboard/departments', label: 'Departments', code: '02', icon: Building2 },
-    { to: '/dashboard/doctors', label: 'Doctors & Slots', code: '03', icon: Stethoscope },
-    { to: '/dashboard/appointments', label: 'Appointments', code: '04', icon: CalendarCheck },
-    { to: '/dashboard/records', label: 'EMR & Rx', code: '05', icon: FileText },
-    { to: '/dashboard/billing', label: 'Billing', code: '06', icon: CreditCard },
-    { to: '/dashboard/history', label: 'History', code: '07', icon: History },
+    { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
+    { to: '/dashboard/departments', label: 'Departments', icon: Building2 },
+    { to: '/dashboard/doctors', label: 'Doctors & Slots', icon: Stethoscope },
+    { to: '/dashboard/appointments', label: 'Appointments', icon: CalendarCheck },
+    { to: '/dashboard/records', label: 'EMR & Prescriptions', icon: FileText },
+    { to: '/dashboard/billing', label: 'Billing & Payments', icon: CreditCard },
+    { to: '/dashboard/history', label: 'Patient History', icon: History },
     ...(user?.role !== 'PATIENT'
-      ? [{ to: '/dashboard/patients', label: 'Patients', code: '08', icon: Users }]
+      ? [{ to: '/dashboard/patients', label: 'Patients', icon: Users }]
       : []),
   ];
 
@@ -45,85 +45,74 @@ export function ConsoleLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-paper text-ink">
-      <div className="paper-grain" />
-
+    <div className="flex min-h-screen bg-brand-tint/55 text-slate-900">
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink/45 lg:hidden"
+          className="fixed inset-0 z-40 bg-navy-deep/45 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Editorial Sidebar */}
+      {/* Sticky White Healthcare Sidebar */}
       <aside
-        className={`no-print fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-ink/20 bg-sheet transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`no-print fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-[70px] items-center justify-between border-b border-ink/20 px-5">
+        <div className="flex h-[68px] items-center justify-between border-b border-slate-200 px-5">
           <Link to="/" onClick={() => setMobileOpen(false)}>
-            <Logo size={20} />
+            <Logo size={30} />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="text-ink lg:hidden"
+            className="text-slate-500 lg:hidden"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-4 py-5">
-          <p className="lbl mb-3 px-2 text-muted">HOSPITAL MODULES</p>
-          <div className="divide-y divide-ink/10 border-y border-ink/15">
-            {navItems.map(({ to, label, code, icon: Icon, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center justify-between px-2.5 py-3 text-sm transition ${
-                    isActive
-                      ? 'bg-cobalt font-semibold text-sheet'
-                      : 'text-ink hover:bg-cream hover:text-cobalt'
-                  }`
-                }
-              >
-                <span className="flex items-center gap-2.5">
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  {label}
-                </span>
-                <span className="lbl opacity-70" style={{ fontSize: '9px' }}>
-                  {code}
-                </span>
-              </NavLink>
-            ))}
-          </div>
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+          <p className="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            Hospital Modules
+          </p>
+          {navItems.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-[11px] px-3.5 py-2.5 text-[13.5px] font-bold transition ${
+                  isActive
+                    ? 'bg-brand text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-brand-tint hover:text-brand'
+                }`
+              }
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
-        <div className="border-t border-ink/20 p-4">
-          <div className="mb-3 border border-ink/25 bg-paper p-3">
+        <div className="border-t border-slate-200 p-4">
+          <div className="mb-3 rounded-[12px] border border-brand-border bg-brand-tint/60 p-3">
             <div className="flex items-center justify-between">
-              <span className="lbl text-cobalt" style={{ fontSize: '9px' }}>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand">
                 {user?.role}
               </span>
-              <span className="lbl text-sage" style={{ fontSize: '8.5px' }}>
-                {authMode === 'live' ? '● LIVE' : '● DEMO'}
+              <span className="text-[10px] font-bold text-emerald-700">
+                ● {authMode === 'live' ? 'LIVE API' : 'DEMO'}
               </span>
             </div>
-            <p className="mt-1.5 truncate font-serif text-base font-medium text-ink">
-              {user?.name}
-            </p>
-            <p className="lbl mt-0.5 text-muted" style={{ fontSize: '9px' }}>
-              {user?.id}
-            </p>
+            <p className="mt-1 truncate text-sm font-extrabold text-navy">{user?.name}</p>
+            <p className="truncate text-[11px] font-semibold text-slate-500">{user?.id}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="ink-btn h-9 w-full"
+            className="hms-btn-outline h-10 w-full text-xs"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
@@ -133,64 +122,58 @@ export function ConsoleLayout() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="no-print sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-ink/20 bg-paper/95 px-5 backdrop-blur-sm sm:px-8">
-          <div className="flex items-center gap-4">
+        <header className="no-print sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-slate-200 bg-white/95 px-5 backdrop-blur-sm sm:px-7">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="border border-ink p-1.5 text-ink lg:hidden"
+              className="rounded-lg border border-slate-200 p-2 text-navy lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <Link to="/" className="hidden items-center gap-3 text-cobalt sm:flex">
-              <span className="lbl">HOSPITAL HOME</span>
-              <span className="h-px w-6 bg-cobalt" />
-              <span className="lbl text-muted">MEDCORE.HEALTH</span>
-            </Link>
+            <span className="hidden text-xs font-bold text-slate-500 sm:inline">
+              MedCore Hospital Management Portal
+            </span>
           </div>
 
-          <div className="relative flex items-center gap-3">
-            <Link to="/" className="box-lbl lbl hidden text-ink sm:inline-flex">
-              PORTAL HOME
+          <div className="relative flex items-center gap-2.5">
+            <Link to="/" className="hms-btn-outline h-9 px-3.5 text-xs">
+              Home Page
             </Link>
 
             <button
               type="button"
               onClick={() => setNotifOpen((prev) => !prev)}
-              className="box-lbl relative gap-1.5 text-ink"
+              className="relative inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-brand-border bg-brand-tint px-3 text-xs font-bold text-brand transition hover:bg-brand hover:text-white"
               aria-label="Notifications"
             >
               <Bell className="h-3.5 w-3.5" />
-              <span className="lbl" style={{ fontSize: '9.5px' }}>
-                EVENTS ({notifications.length})
-              </span>
+              <span>{notifications.length}</span>
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 top-10 z-50 w-80 border border-ink bg-sheet p-4 shadow-[0_18px_40px_-16px_rgba(20,16,10,0.4)]">
-                <div className="mb-3 flex items-center justify-between border-b border-ink/20 pb-2">
-                  <span className="lbl text-cobalt">KAFKA EVENT LOG</span>
+              <div className="absolute right-0 top-12 z-50 w-80 rounded-[16px] border border-slate-200 bg-white p-4 shadow-card-lg">
+                <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-navy">
+                    Kafka Event Feed
+                  </span>
                   <button
                     type="button"
                     onClick={() => setNotifOpen(false)}
-                    className="lbl text-muted hover:text-ink"
+                    className="text-xs font-bold text-brand hover:underline"
                   >
-                    CLOSE
+                    Close
                   </button>
                 </div>
                 <div className="max-h-72 space-y-2.5 overflow-y-auto">
                   {notifications.slice(0, 6).map((evt) => (
-                    <div key={evt.id} className="border-b border-ink/10 pb-2.5 last:border-0">
-                      <div className="flex items-center justify-between">
-                        <span className="lbl text-cobalt" style={{ fontSize: '8.5px' }}>
-                          {evt.topic}
-                        </span>
-                        <span className="text-[10px] text-muted">{evt.timestamp}</span>
+                    <div key={evt.id} className="rounded-[10px] border border-slate-100 bg-slate-50 p-2.5">
+                      <div className="flex items-center justify-between text-[10px] font-bold">
+                        <span className="text-brand">{evt.topic}</span>
+                        <span className="text-slate-400">{evt.timestamp}</span>
                       </div>
-                      <p className="mt-1 font-serif text-xs leading-relaxed text-ink">
-                        {evt.message}
-                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{evt.message}</p>
                     </div>
                   ))}
                 </div>
@@ -199,7 +182,7 @@ export function ConsoleLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1220px] flex-1 p-5 sm:p-8">
+        <main className="mx-auto w-full max-w-[1200px] flex-1 p-5 sm:p-7">
           <Outlet />
         </main>
       </div>

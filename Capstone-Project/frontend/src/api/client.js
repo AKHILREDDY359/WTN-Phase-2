@@ -66,4 +66,7 @@ export const hmsApi = {
     pay: (id, method) =>
       apiRequest(`/billing/invoices/${id}/pay`, { method: 'POST', body: JSON.stringify({ method }) }),
   },
+  notifications: {
+    list: () => apiRequest('/notifications'),
+  },
 };

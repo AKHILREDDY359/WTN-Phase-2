@@ -1,3 +1,4 @@
+import { CalendarCheck, CreditCard, FileText, UserPlus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -33,7 +34,8 @@ export function HistoryPage() {
       type: 'REGISTRATION',
       title: `Patient Registered (${patient.id})`,
       desc: `Blood group ${patient.bloodGroup || '—'} · Known allergies: ${patient.allergies || 'None'}.`,
-      accent: 'text-cobalt border-cobalt',
+      icon: UserPlus,
+      tint: 'bg-brand-tint text-brand',
     });
 
     appointments
@@ -45,7 +47,8 @@ export function HistoryPage() {
           type: 'APPOINTMENT',
           title: `Appointment ${a.id} — ${a.doctorName} (${a.department})`,
           desc: `${a.reason} · Slot ${a.slot} · Status: ${a.status}.`,
-          accent: 'text-ink border-ink',
+          icon: CalendarCheck,
+          tint: 'bg-sky-50 text-sky-700',
         })
       );
 
@@ -58,7 +61,8 @@ export function HistoryPage() {
           type: 'EMR / PRESCRIPTION',
           title: `${r.diagnosis} (${r.id} · ${r.rxId})`,
           desc: `${r.medications.length} medication(s) prescribed by ${r.doctorName}. Follow-up: ${r.followUpDate}.`,
-          accent: 'text-sage border-sage',
+          icon: FileText,
+          tint: 'bg-emerald-50 text-emerald-700',
         })
       );
 
@@ -71,7 +75,8 @@ export function HistoryPage() {
           type: 'BILLING',
           title: `Invoice ${i.id} — ₹${i.total.toLocaleString('en-IN')} (${i.status})`,
           desc: i.status === 'PAID' ? `Settled via ${i.method} on ${i.paidAt}.` : 'Payment pending.',
-          accent: i.status === 'PAID' ? 'text-sage border-sage' : 'text-ochre border-ochre',
+          icon: CreditCard,
+          tint: i.status === 'PAID' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700',
         })
       );
   }
@@ -79,21 +84,21 @@ export function HistoryPage() {
   events.sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-ink pb-6 sm:flex-row sm:items-end">
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="lbl text-cobalt">FOLIO 07 / CARE TIMELINE</span>
-          <h1 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.02em] text-cobalt sm:text-4xl">
-            Patient History
+          <span className="hms-eyebrow text-brand">PATIENT HISTORY</span>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+            Care Timeline
           </h1>
-          <p className="mt-1 font-serif text-base italic text-muted">
-            Chronological clinical archive of onboarding, visits, prescriptions, and payments.
+          <p className="mt-1 text-sm text-slate-500">
+            Unified chronological log of onboarding, visits, prescriptions, and payments.
           </p>
         </div>
 
         {user?.role !== 'PATIENT' && (
           <select
-            className="paper-input sm:w-64"
+            className="hms-input sm:w-64"
             value={selectedPatientId}
             onChange={(e) => setSelectedPatientId(e.target.value)}
           >
@@ -107,41 +112,39 @@ export function HistoryPage() {
       </div>
 
       {patient && (
-        <div className="paper-card flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="hms-card flex flex-wrap items-center justify-between gap-4 p-5">
           <div>
-            <p className="font-serif text-xl font-medium text-ink">{patient.name}</p>
-            <p className="lbl mt-0.5 text-muted" style={{ fontSize: '9.5px' }}>
+            <p className="text-lg font-extrabold text-navy">{patient.name}</p>
+            <p className="text-xs font-semibold text-slate-400">
               {patient.id} {patient.email ? `· ${patient.email}` : ''}
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <span className="border border-ink/30 bg-paper px-3 py-1.5 lbl text-ink" style={{ fontSize: '9.5px' }}>
-              BLOOD: {patient.bloodGroup || '—'}
+          <div className="flex flex-wrap gap-2.5 text-xs font-bold">
+            <span className="rounded-full bg-brand-tint px-3.5 py-1.5 text-navy">
+              Blood Group: <span className="text-brand">{patient.bloodGroup || '—'}</span>
             </span>
-            <span className="border border-vermilion/40 bg-vermilion/5 px-3 py-1.5 lbl text-vermilion" style={{ fontSize: '9.5px' }}>
-              ALLERGIES: {patient.allergies || 'NONE'}
+            <span className="rounded-full bg-rose-50 px-3.5 py-1.5 text-rose-700">
+              Allergies: {patient.allergies || 'None'}
             </span>
           </div>
         </div>
       )}
 
-      <div className="relative pl-8">
-        <div className="absolute bottom-2 left-3 top-2 w-px bg-cobalt/50" />
+      <div className="relative pl-10">
+        <div className="absolute bottom-2 left-4 top-2 w-0.5 bg-brand-border" />
         <div className="space-y-4">
-          {events.map((evt) => (
-            <div key={evt.id} className="relative">
-              <span className="absolute -left-[25px] top-5 h-3 w-3 rounded-full border-2 border-cobalt bg-paper" />
-              <div className="paper-card paper-card-hover p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className={`border px-2 py-0.5 lbl ${evt.accent}`} style={{ fontSize: '8.5px' }}>
-                    {evt.type}
-                  </span>
-                  <span className="tabular-num lbl text-muted" style={{ fontSize: '9.5px' }}>
-                    {evt.date}
-                  </span>
+          {events.map(({ id, date, type, title, desc, icon: Icon, tint }) => (
+            <div key={id} className="relative">
+              <div className={`absolute -left-10 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white shadow-sm ${tint}`}>
+                <Icon className="h-4 w-4" />
+              </div>
+              <div className="hms-card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-extrabold uppercase tracking-wider">
+                  <span className="text-brand">{type}</span>
+                  <span className="tabular-num text-slate-400">{date}</span>
                 </div>
-                <h3 className="mt-2.5 font-sans text-base font-semibold text-ink">{evt.title}</h3>
-                <p className="mt-1 font-serif text-sm text-muted">{evt.desc}</p>
+                <h3 className="mt-1.5 text-sm font-extrabold text-navy">{title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">{desc}</p>
               </div>
             </div>
           ))}

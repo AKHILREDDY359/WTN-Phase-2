@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, CreditCard, Landmark, Smartphone } from 'lucide-react';
 import { useState } from 'react';
 import { Modal } from '../components/Modal';
 import { StatusBadge } from '../components/StatusBadge';
@@ -32,54 +32,54 @@ export function BillingPage() {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="border-b border-ink pb-6">
-        <span className="lbl text-cobalt">FOLIO 06 / BILLING LEDGER</span>
-        <h1 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.02em] text-cobalt sm:text-4xl">
+    <div className="space-y-6">
+      <div>
+        <span className="hms-eyebrow text-brand">BILLING &amp; PAYMENTS</span>
+        <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
           Invoices &amp; Payments
         </h1>
-        <p className="mt-1 font-serif text-base italic text-muted">
-          Itemized hospital invoices and instant payment settlement receipts.
+        <p className="mt-1 text-sm text-slate-500">
+          Track itemized hospital invoices and settle pending dues securely.
         </p>
       </div>
 
       {message && (
-        <div className="flex items-center justify-between border border-sage bg-sage/5 px-4 py-3 text-xs text-sage">
-          <span className="inline-flex items-center gap-2 font-medium">
+        <div className="flex items-center justify-between rounded-[12px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-700">
+          <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4" /> {message}
           </span>
-          <button type="button" onClick={() => setMessage('')} className="lbl underline">
+          <button type="button" onClick={() => setMessage('')} className="underline">
             Dismiss
           </button>
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="paper-card p-5">
-          <p className="lbl text-muted" style={{ fontSize: '9.5px' }}>TOTAL BILLED</p>
-          <p className="tabular-num mt-2 font-sans text-3xl font-semibold text-ink">
+        <div className="hms-card p-5">
+          <p className="text-xs font-bold text-slate-500">Total Billed</p>
+          <p className="tabular-num mt-2 text-2xl font-extrabold text-navy">
             ₹{totalBilled.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="paper-card p-5">
-          <p className="lbl text-muted" style={{ fontSize: '9.5px' }}>SETTLED (PAID)</p>
-          <p className="tabular-num mt-2 font-sans text-3xl font-semibold text-sage">
+        <div className="hms-card p-5">
+          <p className="text-xs font-bold text-slate-500">Settled (Paid)</p>
+          <p className="tabular-num mt-2 text-2xl font-extrabold text-emerald-700">
             ₹{totalPaid.toLocaleString('en-IN')}
           </p>
         </div>
-        <div className="paper-card p-5">
-          <p className="lbl text-muted" style={{ fontSize: '9.5px' }}>OUTSTANDING</p>
-          <p className="tabular-num mt-2 font-sans text-3xl font-semibold text-ochre">
+        <div className="hms-card p-5">
+          <p className="text-xs font-bold text-slate-500">Outstanding Balance</p>
+          <p className="tabular-num mt-2 text-2xl font-extrabold text-amber-700">
             ₹{totalPending.toLocaleString('en-IN')}
           </p>
         </div>
       </div>
 
-      <section className="paper-card">
+      <section className="hms-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-ink/15 bg-cream/60 lbl text-muted" style={{ fontSize: '9px' }}>
+              <tr className="border-b border-slate-100 bg-slate-50 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500">
                 <th className="whitespace-nowrap px-4 py-3">Invoice</th>
                 <th className="whitespace-nowrap px-4 py-3">Patient</th>
                 <th className="whitespace-nowrap px-4 py-3">Items</th>
@@ -89,32 +89,32 @@ export function BillingPage() {
                 <th className="whitespace-nowrap px-4 py-3">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink/10">
+            <tbody className="divide-y divide-slate-100">
               {visibleInvoices.map((inv) => (
-                <tr key={inv.id} className="transition hover:bg-cream/50">
-                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-semibold text-cobalt">
+                <tr key={inv.id} className="transition hover:bg-brand-tint/40">
+                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-extrabold text-brand">
                     {inv.id}
-                    <span className="block text-[10px] font-normal text-muted">{inv.appointmentId}</span>
+                    <span className="block text-[10px] font-semibold text-slate-400">{inv.appointmentId}</span>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
-                    <span className="font-medium text-ink">{inv.patientName}</span>
-                    <span className="block font-serif text-xs italic text-muted">{inv.doctorName}</span>
+                    <span className="font-bold text-navy">{inv.patientName}</span>
+                    <span className="block text-[11px] text-slate-400">{inv.doctorName}</span>
                   </td>
-                  <td className="px-4 py-3.5 font-serif text-[13px] text-ink">
+                  <td className="px-4 py-3.5 text-slate-600">
                     {inv.items.map((it, idx) => (
-                      <div key={idx} className="whitespace-nowrap">
-                        {it.label} — <span className="tabular-num font-sans text-xs font-semibold">₹{it.amount}</span>
+                      <div key={idx} className="whitespace-nowrap text-[11.5px]">
+                        {it.label} — <span className="tabular-num font-bold text-navy">₹{it.amount}</span>
                       </div>
                     ))}
                   </td>
-                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 text-ink">{inv.date}</td>
-                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-semibold text-ink">
+                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 text-slate-700">{inv.date}</td>
+                  <td className="tabular-num whitespace-nowrap px-4 py-3.5 font-extrabold text-navy">
                     ₹{inv.total.toLocaleString('en-IN')}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
                     <StatusBadge status={inv.status} />
                     {inv.method && (
-                      <span className="mt-1 block text-[10px] text-muted">
+                      <span className="mt-1 block text-[10px] font-semibold text-slate-400">
                         {inv.method} · {inv.paidAt}
                       </span>
                     )}
@@ -124,12 +124,12 @@ export function BillingPage() {
                       <button
                         type="button"
                         onClick={() => setPayingInv(inv)}
-                        className="cobalt-btn h-8 px-4"
+                        className="hms-btn-primary h-8 px-4 text-xs"
                       >
                         Pay Now
                       </button>
                     ) : (
-                      <span className="lbl text-sage" style={{ fontSize: '9px' }}>RECEIPT READY</span>
+                      <span className="text-[11px] font-bold text-emerald-700">Receipt Ready</span>
                     )}
                   </td>
                 </tr>
@@ -147,40 +147,45 @@ export function BillingPage() {
         maxWidth="max-w-md"
       >
         <div className="space-y-4">
-          <div className="border border-ink/20 bg-paper p-4 text-xs">
+          <div className="rounded-[12px] border border-brand-border bg-brand-tint/60 p-4 text-xs">
             {payingInv?.items.map((it, idx) => (
-              <div key={idx} className="flex justify-between py-1 font-serif text-sm text-ink">
+              <div key={idx} className="flex justify-between py-1 text-slate-700">
                 <span>{it.label}</span>
-                <span className="tabular-num font-sans font-semibold">₹{it.amount}</span>
+                <span className="tabular-num font-bold text-navy">₹{it.amount}</span>
               </div>
             ))}
-            <div className="mt-2 flex justify-between border-t border-ink/20 pt-2 font-sans text-sm font-semibold text-cobalt">
-              <span className="lbl">TOTAL</span>
-              <span className="tabular-num">₹{payingInv?.total?.toLocaleString('en-IN')}</span>
+            <div className="mt-2 flex justify-between border-t border-brand-border pt-2 font-extrabold text-navy">
+              <span>Total</span>
+              <span className="tabular-num text-brand">₹{payingInv?.total?.toLocaleString('en-IN')}</span>
             </div>
           </div>
 
           <div>
-            <p className="lbl mb-2 text-ink">Payment Method</p>
+            <p className="mb-2 text-xs font-bold text-navy">Select Payment Method</p>
             <div className="grid grid-cols-3 gap-2">
-              {['UPI', 'Card', 'NetBanking'].map((m) => (
+              {[
+                { key: 'UPI', icon: Smartphone },
+                { key: 'Card', icon: CreditCard },
+                { key: 'NetBanking', icon: Landmark },
+              ].map(({ key, icon: Icon }) => (
                 <button
-                  key={m}
+                  key={key}
                   type="button"
-                  onClick={() => setMethod(m)}
-                  className={`lbl h-10 border transition ${
-                    method === m
-                      ? 'border-cobalt bg-cobalt text-sheet'
-                      : 'border-ink/25 bg-paper text-ink'
+                  onClick={() => setMethod(key)}
+                  className={`flex flex-col items-center gap-1.5 rounded-[12px] border py-3 text-xs font-bold transition ${
+                    method === key
+                      ? 'border-brand bg-brand-tint text-brand'
+                      : 'border-slate-200 bg-white text-slate-600'
                   }`}
                 >
-                  {m}
+                  <Icon className="h-4 w-4" />
+                  {key}
                 </button>
               ))}
             </div>
           </div>
 
-          <button type="button" onClick={confirmPayment} className="cobalt-btn h-11 w-full">
+          <button type="button" onClick={confirmPayment} className="hms-btn-primary h-[46px] w-full">
             Confirm Payment (₹{payingInv?.total?.toLocaleString('en-IN')})
           </button>
         </div>
