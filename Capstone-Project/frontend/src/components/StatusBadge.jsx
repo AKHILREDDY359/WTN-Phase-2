@@ -1,32 +1,32 @@
 export function StatusBadge({ status }) {
   const styles = {
-    CONFIRMED: 'bg-accent-mid/15 text-accent-soft border-accent-soft/30',
-    ACTIVE: 'bg-emerald-500/12 text-emerald-400 border-emerald-500/30',
-    AVAILABLE: 'bg-emerald-500/12 text-emerald-400 border-emerald-500/30',
-    PAID: 'bg-emerald-500/12 text-emerald-400 border-emerald-500/30',
-    COMPLETED: 'bg-emerald-500/12 text-emerald-400 border-emerald-500/30',
-    PENDING: 'bg-amber-500/12 text-amber-400 border-amber-500/30',
-    UNAVAILABLE: 'bg-zinc-500/15 text-fg-3 border-edge',
-    CANCELLED: 'bg-rose-500/12 text-rose-400 border-rose-500/30',
+    CONFIRMED: 'border-cobalt text-cobalt bg-cobalt/5',
+    ACTIVE: 'border-sage text-sage bg-sage/5',
+    AVAILABLE: 'border-sage text-sage bg-sage/5',
+    PAID: 'border-sage text-sage bg-sage/5',
+    COMPLETED: 'border-sage text-sage bg-sage/5',
+    PENDING: 'border-ochre text-ochre bg-ochre/5',
+    UNAVAILABLE: 'border-ink/35 text-muted bg-transparent',
+    CANCELLED: 'border-vermilion text-vermilion bg-vermilion/5',
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${
-        styles[status] || 'bg-raised text-fg-2 border-edge'
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap border px-2 py-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-[0.14em] ${
+        styles[status] || 'border-ink/40 text-ink'
       }`}
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          ['CONFIRMED'].includes(status)
-            ? 'bg-accent-soft'
+          status === 'CONFIRMED'
+            ? 'bg-cobalt'
             : ['ACTIVE', 'AVAILABLE', 'PAID', 'COMPLETED'].includes(status)
-            ? 'bg-emerald-400'
+            ? 'bg-sage'
             : status === 'PENDING'
-            ? 'bg-amber-400'
+            ? 'bg-ochre'
             : status === 'CANCELLED'
-            ? 'bg-rose-400'
-            : 'bg-fg-3'
+            ? 'bg-vermilion'
+            : 'bg-muted'
         }`}
       />
       {status}

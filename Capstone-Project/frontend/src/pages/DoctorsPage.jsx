@@ -1,4 +1,4 @@
-import { CalendarClock, Clock, Search, Star } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from '../components/Modal';
@@ -50,30 +50,29 @@ export function DoctorsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <span className="overline-pill">Doctor Profiles &amp; Scheduling</span>
-        <h1 className="gradient-text mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">
+    <div className="space-y-8">
+      <div className="border-b border-ink pb-6">
+        <span className="lbl text-cobalt">FOLIO 03 / PROFILES &amp; SCHEDULING</span>
+        <h1 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.02em] text-cobalt sm:text-4xl">
           Doctors &amp; Availability
         </h1>
-        <p className="mt-1 text-sm text-fg-2">
-          Search specialists, view live consultation slots, and manage weekly schedules.
+        <p className="mt-1 font-serif text-base italic text-muted">
+          Search specialists by department, inspect consultation slots, and update weekly schedules.
         </p>
       </div>
 
-      {/* Filters */}
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-3" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
-            className="mc-input pl-10"
+            className="paper-input pl-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by doctor name, department, or specialty..."
           />
         </div>
         <select
-          className="mc-input sm:w-52"
+          className="paper-input sm:w-56"
           value={selectedDept}
           onChange={(e) => setSelectedDept(e.target.value)}
         >
@@ -84,44 +83,37 @@ export function DoctorsPage() {
         </select>
       </div>
 
-      {/* Doctor Cards */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {filtered.map((doc) => (
-          <article key={doc.id} className="mc-card mc-card-hover p-5">
-            <div className="flex items-start justify-between gap-3">
+          <article key={doc.id} className="paper-card paper-card-hover p-6">
+            <div className="flex items-start justify-between gap-3 border-b border-ink/15 pb-4">
               <div>
-                <h2 className="text-base font-semibold text-fg">{doc.name}</h2>
-                <p className="text-xs text-accent-soft">
-                  {doc.specialization} · {doc.department}
+                <h2 className="font-sans text-xl font-semibold text-ink">{doc.name}</h2>
+                <p className="mt-0.5 font-serif text-sm italic text-cobalt">
+                  {doc.specialization} — {doc.department}
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-fg-3">
-                  {doc.qualification} · {doc.experienceYears} yrs exp · Room {doc.room}
+                <p className="lbl mt-2 text-muted" style={{ fontSize: '9px' }}>
+                  {doc.qualification} · {doc.experienceYears} YRS · ROOM {doc.room}
                 </p>
               </div>
               <StatusBadge status={doc.available ? 'AVAILABLE' : 'UNAVAILABLE'} />
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-4 border-y border-edge py-3 text-xs">
-              <span className="inline-flex items-center gap-1 font-mono text-fg">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {doc.rating}
-              </span>
-              <span className="font-mono text-fg-2">
-                Fee: <span className="font-semibold text-fg">₹{doc.consultationFee}</span>
-              </span>
-              <span className="font-mono text-[11px] text-fg-3">
-                Days: {doc.days.join(', ')}
-              </span>
+            <div className="tabular-num flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 py-3 text-xs">
+              <span className="font-semibold text-ink">FEE ₹{doc.consultationFee}</span>
+              <span className="text-muted">RATING {doc.rating} / 5.0</span>
+              <span className="lbl text-ink" style={{ fontSize: '9px' }}>{doc.days.join(' · ')}</span>
             </div>
 
-            <div className="mt-3.5">
-              <p className="mb-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-fg-3">
-                <Clock className="h-3 w-3" /> Available Slots
+            <div className="mt-4">
+              <p className="lbl mb-2 text-muted" style={{ fontSize: '9px' }}>
+                AVAILABLE SLOTS
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {doc.slots.map((slot) => (
                   <span
                     key={slot}
-                    className="rounded-lg border border-edge bg-raised px-2.5 py-1 font-mono text-[11px] text-fg-2"
+                    className="tabular-num border border-ink/30 bg-paper px-2.5 py-1 text-[11px] font-medium text-ink"
                   >
                     {slot}
                   </span>
@@ -134,9 +126,9 @@ export function DoctorsPage() {
                 type="button"
                 disabled={!doc.available}
                 onClick={() => navigate(`/dashboard/appointments?doctor=${doc.id}`)}
-                className="liquid-btn rounded-full px-4 py-2 text-xs font-medium"
+                className="cobalt-btn h-9 px-4"
               >
-                Book Appointment
+                Book Slot
               </button>
 
               {canManage && (
@@ -144,17 +136,16 @@ export function DoctorsPage() {
                   <button
                     type="button"
                     onClick={() => openScheduleModal(doc)}
-                    className="ghost-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium"
+                    className="cobalt-outline-btn h-9 px-3.5"
                   >
-                    <CalendarClock className="h-3.5 w-3.5" />
                     Edit Schedule
                   </button>
                   <button
                     type="button"
                     onClick={() => toggleDoctorAvailability(doc.id)}
-                    className="ghost-btn rounded-full px-3.5 py-2 text-xs font-medium"
+                    className="ink-btn h-9 px-3.5"
                   >
-                    {doc.available ? 'Set Unavailable' : 'Set Available'}
+                    {doc.available ? 'Mark Away' : 'Mark Available'}
                   </button>
                 </>
               )}
@@ -163,7 +154,7 @@ export function DoctorsPage() {
         ))}
 
         {filtered.length === 0 && (
-          <div className="mc-card col-span-full p-10 text-center text-sm text-fg-3">
+          <div className="paper-card col-span-full p-12 text-center font-serif italic text-muted">
             No doctors match your current filter.
           </div>
         )}
@@ -177,17 +168,17 @@ export function DoctorsPage() {
       >
         <div className="space-y-5">
           <div>
-            <p className="mb-2 text-xs font-medium text-fg-2">Consultation Days</p>
+            <p className="lbl mb-2 text-ink">Consultation Days</p>
             <div className="flex flex-wrap gap-2">
               {ALL_DAYS.map((day) => (
                 <button
                   key={day}
                   type="button"
                   onClick={() => toggleItem(editDays, setEditDays, day)}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
+                  className={`border px-3.5 py-1.5 lbl transition ${
                     editDays.includes(day)
-                      ? 'border-accent-soft/50 bg-accent-mid/20 text-fg'
-                      : 'border-edge bg-raised text-fg-3'
+                      ? 'border-cobalt bg-cobalt text-sheet'
+                      : 'border-ink/30 bg-paper text-ink'
                   }`}
                 >
                   {day}
@@ -197,17 +188,17 @@ export function DoctorsPage() {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-medium text-fg-2">Time Slots</p>
+            <p className="lbl mb-2 text-ink">Time Slots</p>
             <div className="flex flex-wrap gap-2">
               {ALL_SLOTS.map((slot) => (
                 <button
                   key={slot}
                   type="button"
                   onClick={() => toggleItem(editSlots, setEditSlots, slot)}
-                  className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+                  className={`tabular-num border px-3 py-1.5 text-xs font-semibold transition ${
                     editSlots.includes(slot)
-                      ? 'border-accent-soft/50 bg-accent-mid/20 text-fg'
-                      : 'border-edge bg-raised text-fg-3'
+                      ? 'border-cobalt bg-cobalt text-sheet'
+                      : 'border-ink/30 bg-paper text-ink'
                   }`}
                 >
                   {slot}
@@ -217,18 +208,10 @@ export function DoctorsPage() {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => setEditingDoc(null)}
-              className="ghost-btn rounded-full px-4 py-2 text-xs"
-            >
+            <button type="button" onClick={() => setEditingDoc(null)} className="ink-btn h-10 px-4">
               Cancel
             </button>
-            <button
-              type="button"
-              onClick={saveSchedule}
-              className="liquid-btn rounded-full px-5 py-2 text-xs font-medium"
-            >
+            <button type="button" onClick={saveSchedule} className="cobalt-btn h-10 px-5">
               Save Schedule
             </button>
           </div>

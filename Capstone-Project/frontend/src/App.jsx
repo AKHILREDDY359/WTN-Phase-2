@@ -3,7 +3,6 @@ import { ConsoleLayout } from './components/ConsoleLayout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { HospitalDataProvider } from './context/HospitalDataContext';
-import { ThemeProvider } from './context/ThemeContext';
 import { AppointmentsPage } from './pages/AppointmentsPage';
 import { BillingPage } from './pages/BillingPage';
 import { DashboardHome } from './pages/DashboardHome';
@@ -18,45 +17,43 @@ import { RegisterPage } from './pages/RegisterPage';
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <HospitalDataProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
+    <AuthProvider>
+      <HospitalDataProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
 
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <ConsoleLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<DashboardHome />} />
+              <Route path="departments" element={<DepartmentsPage />} />
+              <Route path="doctors" element={<DoctorsPage />} />
+              <Route path="appointments" element={<AppointmentsPage />} />
+              <Route path="records" element={<RecordsPage />} />
+              <Route path="billing" element={<BillingPage />} />
+              <Route path="history" element={<HistoryPage />} />
               <Route
-                path="/dashboard"
+                path="patients"
                 element={
-                  <ProtectedRoute>
-                    <ConsoleLayout />
+                  <ProtectedRoute allowedRoles={['ADMIN', 'DOCTOR']}>
+                    <PatientsPage />
                   </ProtectedRoute>
                 }
-              >
-                <Route index element={<DashboardHome />} />
-                <Route path="departments" element={<DepartmentsPage />} />
-                <Route path="doctors" element={<DoctorsPage />} />
-                <Route path="appointments" element={<AppointmentsPage />} />
-                <Route path="records" element={<RecordsPage />} />
-                <Route path="billing" element={<BillingPage />} />
-                <Route path="history" element={<HistoryPage />} />
-                <Route
-                  path="patients"
-                  element={
-                    <ProtectedRoute allowedRoles={['ADMIN', 'DOCTOR']}>
-                      <PatientsPage />
-                    </ProtectedRoute>
-                  }
-                />
-              </Route>
+              />
+            </Route>
 
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </BrowserRouter>
-        </HospitalDataProvider>
-      </AuthProvider>
-    </ThemeProvider>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </HospitalDataProvider>
+    </AuthProvider>
   );
 }

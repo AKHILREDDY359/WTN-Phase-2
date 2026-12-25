@@ -1,4 +1,4 @@
-import { FilePlus2, Pill, Printer } from 'lucide-react';
+import { FilePlus2, Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Modal } from '../components/Modal';
@@ -73,103 +73,101 @@ export function RecordsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="space-y-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-ink pb-6 sm:flex-row sm:items-end">
         <div>
-          <span className="overline-pill">Electronic Medical Records &amp; Rx</span>
-          <h1 className="gradient-text mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <span className="lbl text-cobalt">FOLIO 05 / EMR &amp; DIGITAL RX</span>
+          <h1 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.02em] text-cobalt sm:text-4xl">
             Medical Records &amp; Prescriptions
           </h1>
-          <p className="mt-1 text-sm text-fg-2">
-            Structured consultation summaries, vitals, clinical notes, and digital prescriptions.
+          <p className="mt-1 font-serif text-base italic text-muted">
+            Structured vitals, clinical observations, and printable digital prescriptions.
           </p>
         </div>
 
-        <div className="no-print flex gap-2">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="ghost-btn inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-medium"
-          >
+        <div className="no-print flex flex-wrap gap-2">
+          <button type="button" onClick={() => window.print()} className="ink-btn h-10 px-4">
             <Printer className="h-3.5 w-3.5" />
             Print Records
           </button>
           {canPrescribe && (
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="liquid-btn inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-medium"
-            >
-              <FilePlus2 className="h-4 w-4" />
+            <button type="button" onClick={() => setOpen(true)} className="cobalt-btn h-10 px-5">
+              <FilePlus2 className="h-3.5 w-3.5" />
               New EMR &amp; Rx
             </button>
           )}
         </div>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-6">
         {visibleRecords.map((rec) => (
-          <article key={rec.id} className="mc-card overflow-hidden p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-edge pb-4">
+          <article key={rec.id} className="paper-card p-6 sm:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/20 pb-4">
               <div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                  <span className="rounded bg-accent-mid/15 px-2 py-0.5 text-accent-soft">{rec.id}</span>
-                  <span className="rounded bg-emerald-500/12 px-2 py-0.5 text-emerald-400">{rec.rxId}</span>
-                  <span className="text-fg-3">{rec.date}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="border border-cobalt px-2 py-0.5 lbl text-cobalt" style={{ fontSize: '9px' }}>
+                    {rec.id}
+                  </span>
+                  <span className="border border-vermilion px-2 py-0.5 lbl text-vermilion" style={{ fontSize: '9px' }}>
+                    {rec.rxId}
+                  </span>
+                  <span className="lbl text-muted" style={{ fontSize: '9px' }}>{rec.date}</span>
                 </div>
-                <h2 className="mt-2 text-lg font-semibold text-fg">{rec.diagnosis}</h2>
-                <p className="text-xs text-fg-2">
-                  Patient: <span className="font-medium text-fg">{rec.patientName}</span> &nbsp;·&nbsp;
-                  {rec.doctorName} ({rec.department})
+                <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-ink">
+                  {rec.diagnosis}
+                </h2>
+                <p className="mt-1 font-serif text-sm italic text-muted">
+                  Patient: <span className="not-italic font-medium text-ink">{rec.patientName}</span> · {rec.doctorName} ({rec.department})
                 </p>
               </div>
-              <div className="text-right font-mono text-[11px] text-fg-3">
-                <p>Follow-up</p>
-                <p className="mt-0.5 font-medium text-fg">{rec.followUpDate}</p>
+              <div className="text-right">
+                <p className="lbl text-muted" style={{ fontSize: '9px' }}>FOLLOW-UP</p>
+                <p className="tabular-num mt-1 font-sans text-sm font-semibold text-cobalt">
+                  {rec.followUpDate}
+                </p>
               </div>
             </div>
 
-            {/* Vitals */}
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { label: 'Blood Pressure', val: rec.vitals.bp },
                 { label: 'Temperature', val: rec.vitals.temp },
                 { label: 'Pulse', val: rec.vitals.pulse },
                 { label: 'SpO2', val: rec.vitals.spo2 },
               ].map((v) => (
-                <div key={v.label} className="rounded-xl border border-edge bg-raised/50 p-3">
-                  <p className="text-[10px] uppercase tracking-wider text-fg-3">{v.label}</p>
-                  <p className="mt-1 font-mono text-sm font-medium text-fg">{v.val}</p>
+                <div key={v.label} className="border border-ink/15 bg-paper p-3">
+                  <p className="lbl text-muted" style={{ fontSize: '8.5px' }}>{v.label}</p>
+                  <p className="tabular-num mt-1 font-sans text-sm font-semibold text-ink">{v.val}</p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-fg-2">
-              <span className="font-semibold text-fg">Clinical Notes:</span> {rec.notes}
+            <p className="mt-5 font-serif text-[15px] leading-relaxed text-ink">
+              <span className="lbl mr-2 text-cobalt" style={{ fontSize: '9.5px' }}>NOTES</span>
+              {rec.notes}
             </p>
 
-            {/* Prescription Table */}
-            <div className="mt-5 rounded-xl border border-edge bg-base/40 p-4">
-              <p className="mb-3 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-accent-soft">
-                <Pill className="h-3.5 w-3.5" /> Prescribed Medications ({rec.rxId})
+            <div className="mt-5 border border-ink/25 bg-paper p-4">
+              <p className="lbl mb-3 text-vermilion" style={{ fontSize: '9.5px' }}>
+                RX PRESCRIBED MEDICATIONS ({rec.rxId})
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-edge font-mono text-[10px] uppercase text-fg-3">
+                    <tr className="border-b border-ink/20 lbl text-muted" style={{ fontSize: '9px' }}>
                       <th className="py-2 pr-4">Medicine</th>
                       <th className="py-2 pr-4">Dosage</th>
                       <th className="py-2 pr-4">Frequency</th>
                       <th className="py-2">Duration</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-edge/60">
+                  <tbody className="divide-y divide-ink/10">
                     {rec.medications.map((m, i) => (
                       <tr key={i}>
-                        <td className="py-2.5 pr-4 font-medium text-fg">{m.name}</td>
-                        <td className="py-2.5 pr-4 text-fg-2">{m.dosage}</td>
-                        <td className="py-2.5 pr-4 text-fg-2">{m.frequency}</td>
-                        <td className="py-2.5 font-mono text-fg-3">{m.duration}</td>
+                        <td className="py-2.5 pr-4 font-semibold text-ink">{m.name}</td>
+                        <td className="py-2.5 pr-4 font-serif text-sm text-ink">{m.dosage}</td>
+                        <td className="py-2.5 pr-4 text-ink/80">{m.frequency}</td>
+                        <td className="tabular-num py-2.5 font-medium text-cobalt">{m.duration}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -180,7 +178,7 @@ export function RecordsPage() {
         ))}
 
         {visibleRecords.length === 0 && (
-          <div className="mc-card p-10 text-center text-sm text-fg-3">
+          <div className="paper-card p-12 text-center font-serif italic text-muted">
             No medical records or prescriptions issued yet.
           </div>
         )}
@@ -195,9 +193,9 @@ export function RecordsPage() {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-fg-2">Linked Appointment</label>
+            <label className="lbl mb-1.5 block text-ink">Linked Appointment</label>
             <select
-              className="mc-input"
+              className="paper-input"
               value={selectedAptId}
               onChange={(e) => setSelectedAptId(e.target.value)}
             >
@@ -212,9 +210,9 @@ export function RecordsPage() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-fg-2">Diagnosis *</label>
+              <label className="lbl mb-1.5 block text-ink">Diagnosis *</label>
               <input
-                className="mc-input"
+                className="paper-input"
                 value={diagnosis}
                 onChange={(e) => setDiagnosis(e.target.value)}
                 placeholder="e.g. Seasonal Allergic Rhinitis"
@@ -222,10 +220,10 @@ export function RecordsPage() {
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-fg-2">Follow-up Date</label>
+              <label className="lbl mb-1.5 block text-ink">Follow-up Date</label>
               <input
                 type="date"
-                className="mc-input"
+                className="paper-input"
                 value={followUpDate}
                 onChange={(e) => setFollowUpDate(e.target.value)}
               />
@@ -233,17 +231,17 @@ export function RecordsPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <input className="mc-input" value={bp} onChange={(e) => setBp(e.target.value)} placeholder="BP" />
-            <input className="mc-input" value={temp} onChange={(e) => setTemp(e.target.value)} placeholder="Temp" />
-            <input className="mc-input" value={pulse} onChange={(e) => setPulse(e.target.value)} placeholder="Pulse" />
-            <input className="mc-input" value={spo2} onChange={(e) => setSpo2(e.target.value)} placeholder="SpO2" />
+            <input className="paper-input" value={bp} onChange={(e) => setBp(e.target.value)} placeholder="BP" />
+            <input className="paper-input" value={temp} onChange={(e) => setTemp(e.target.value)} placeholder="Temp" />
+            <input className="paper-input" value={pulse} onChange={(e) => setPulse(e.target.value)} placeholder="Pulse" />
+            <input className="paper-input" value={spo2} onChange={(e) => setSpo2(e.target.value)} placeholder="SpO2" />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-fg-2">Clinical Notes *</label>
+            <label className="lbl mb-1.5 block text-ink">Clinical Notes *</label>
             <textarea
               rows={2}
-              className="mc-input"
+              className="paper-input"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Observations and lifestyle advice..."
@@ -253,7 +251,7 @@ export function RecordsPage() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-fg-2">Medications</span>
+              <span className="lbl text-ink">Medications</span>
               <button
                 type="button"
                 onClick={() =>
@@ -262,34 +260,34 @@ export function RecordsPage() {
                     { name: '', dosage: '1 tablet', frequency: 'OD', duration: '5 days' },
                   ])
                 }
-                className="text-xs text-accent-soft hover:underline"
+                className="lbl text-cobalt underline"
               >
-                + Add medicine
+                + Add Medicine
               </button>
             </div>
             {meds.map((m, idx) => (
               <div key={idx} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <input
-                  className="mc-input"
+                  className="paper-input"
                   value={m.name}
                   onChange={(e) => updateMed(idx, 'name', e.target.value)}
                   placeholder="Medicine name"
                   required
                 />
                 <input
-                  className="mc-input"
+                  className="paper-input"
                   value={m.dosage}
                   onChange={(e) => updateMed(idx, 'dosage', e.target.value)}
                   placeholder="Dosage"
                 />
                 <input
-                  className="mc-input"
+                  className="paper-input"
                   value={m.frequency}
                   onChange={(e) => updateMed(idx, 'frequency', e.target.value)}
                   placeholder="Frequency"
                 />
                 <input
-                  className="mc-input"
+                  className="paper-input"
                   value={m.duration}
                   onChange={(e) => updateMed(idx, 'duration', e.target.value)}
                   placeholder="Duration"
@@ -299,10 +297,10 @@ export function RecordsPage() {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setOpen(false)} className="ghost-btn rounded-full px-4 py-2 text-xs">
+            <button type="button" onClick={() => setOpen(false)} className="ink-btn h-10 px-4">
               Cancel
             </button>
-            <button type="submit" className="liquid-btn rounded-full px-5 py-2 text-xs font-medium">
+            <button type="submit" className="cobalt-btn h-10 px-5">
               Issue EMR &amp; Prescription
             </button>
           </div>

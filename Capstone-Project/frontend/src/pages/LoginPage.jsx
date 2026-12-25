@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight, ShieldCheck, Stethoscope, User } from 'lucide-react';
+import { AlertCircle, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../components/Logo';
@@ -43,26 +43,36 @@ export function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base px-4 py-12">
-      <div className="radial-hero-glow pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-paper px-4 py-12 text-ink">
+      <div className="paper-grain" />
 
-      <div className="relative mb-8">
+      <div className="halftone-col" style={{ left: '3vw', top: '12vh' }}>
+        ACCESS
+      </div>
+      <div className="halftone-col" style={{ right: '3vw', top: '12vh' }}>
+        PORTAL
+      </div>
+
+      <div className="relative z-10 mb-8 flex w-full max-w-md items-center justify-between">
         <Link to="/">
-          <Logo size={26} />
+          <Logo size={20} />
+        </Link>
+        <Link to="/" className="box-lbl lbl text-ink">
+          &larr; SHELF
         </Link>
       </div>
 
-      <div className="relative w-full max-w-md rounded-2xl border border-edge bg-surface p-8 shadow-glow">
-        <span className="overline-pill">JWT Authentication</span>
-        <h1 className="gradient-text mt-2 text-2xl font-semibold tracking-tight">
+      <div className="relative z-10 w-full max-w-md border border-ink bg-sheet p-8 shadow-[0_24px_50px_-28px_rgba(20,16,10,0.4)]">
+        <span className="lbl text-cobalt">JWT AUTHENTICATION / RBAC</span>
+        <h1 className="mt-2 font-sans text-3xl font-semibold tracking-tight text-cobalt">
           Sign in to MedCore
         </h1>
-        <p className="mt-1.5 text-xs text-fg-2">
-          Access the Hospital Management console based on your assigned role.
+        <p className="mt-1.5 font-serif text-sm italic text-muted">
+          Enter your hospital credentials to open your role-scoped clinical workspace.
         </p>
 
         {error && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-xs text-rose-400">
+          <div className="mt-4 flex items-center gap-2 border border-vermilion bg-vermilion/5 px-3 py-2.5 text-xs text-vermilion">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </div>
@@ -70,13 +80,13 @@ export function LoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-fg-2" htmlFor="login-email">
+            <label className="lbl mb-1.5 block text-ink" htmlFor="login-email">
               Email Address
             </label>
             <input
               id="login-email"
               type="email"
-              className="mc-input"
+              className="paper-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@medcore.health"
@@ -85,13 +95,13 @@ export function LoginPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-fg-2" htmlFor="login-password">
+            <label className="lbl mb-1.5 block text-ink" htmlFor="login-password">
               Password
             </label>
             <input
               id="login-password"
               type="password"
-              className="mc-input"
+              className="paper-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 6 characters"
@@ -99,52 +109,30 @@ export function LoginPage() {
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="liquid-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-medium"
-          >
+          <button type="submit" disabled={loading} className="cobalt-btn h-11 w-full">
             {loading ? 'Signing in...' : 'Sign In'}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
 
-        {/* Quick Demo Role Switchers */}
-        <div className="mt-7 border-t border-edge pt-5">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-fg-3">
-            Quick Demo Access
-          </p>
+        <div className="mt-7 border-t border-ink/20 pt-5">
+          <p className="lbl mb-3 text-muted">QUICK DEMO ROLES</p>
           <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => handleDemo('PATIENT')}
-              className="ghost-btn flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 text-[11px] font-medium"
-            >
-              <User className="h-4 w-4 text-accent-soft" />
+            <button type="button" onClick={() => handleDemo('PATIENT')} className="cobalt-outline-btn h-9">
               Patient
             </button>
-            <button
-              type="button"
-              onClick={() => handleDemo('DOCTOR')}
-              className="ghost-btn flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 text-[11px] font-medium"
-            >
-              <Stethoscope className="h-4 w-4 text-emerald-400" />
+            <button type="button" onClick={() => handleDemo('DOCTOR')} className="cobalt-outline-btn h-9">
               Doctor
             </button>
-            <button
-              type="button"
-              onClick={() => handleDemo('ADMIN')}
-              className="ghost-btn flex flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 text-[11px] font-medium"
-            >
-              <ShieldCheck className="h-4 w-4 text-amber-400" />
+            <button type="button" onClick={() => handleDemo('ADMIN')} className="ink-btn h-9">
               Admin
             </button>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-fg-3">
+        <p className="mt-6 text-center font-serif text-sm text-muted">
           New patient?{' '}
-          <Link to="/register" className="font-medium text-accent-soft hover:underline">
+          <Link to="/register" className="font-medium text-cobalt underline underline-offset-4">
             Register an account
           </Link>
         </p>

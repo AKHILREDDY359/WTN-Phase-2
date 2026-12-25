@@ -1,39 +1,16 @@
-export function Logo({ size = 24, showWordmark = true }) {
+export function Logo({ size = 20, showSub = false }) {
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 32 32"
-        fill="none"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <circle cx="16" cy="16" r="13.5" stroke="currentColor" strokeOpacity="0.32" strokeWidth="1.4" />
-        <ellipse
-          cx="16"
-          cy="16"
-          rx="13.5"
-          ry="6"
-          transform="rotate(-35 16 16)"
-          stroke="#A2A3E9"
-          strokeWidth="1.4"
-        />
-        <ellipse
-          cx="16"
-          cy="16"
-          rx="13.5"
-          ry="6"
-          transform="rotate(35 16 16)"
-          stroke="#696AAC"
-          strokeWidth="1.4"
-        />
-        <path d="M16 11.5v9M11.5 16h9" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+    <div className="inline-flex items-center gap-3 select-none text-cobalt">
+      <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="24" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M14 7.5v13M7.5 14h13" stroke="currentColor" strokeWidth="2.2" />
       </svg>
-      {showWordmark && (
-        <span className="font-mono text-xs font-semibold tracking-[0.22em] text-fg">
-          MEDCORE
-        </span>
+      <span className="lbl text-cobalt">MEDCORE</span>
+      {showSub && (
+        <>
+          <span className="h-px w-7 bg-cobalt" />
+          <span className="lbl text-cobalt">CLINICAL ARCHIVE</span>
+        </>
       )}
     </div>
   );

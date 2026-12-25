@@ -16,25 +16,27 @@ export function Modal({ open, title, subtitle, onClose, children, maxWidth = 'ma
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 bg-ink/50"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-2xl border border-edge bg-surface p-6 shadow-glow`}
+        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto border border-ink bg-sheet p-6 shadow-[0_24px_60px_-24px_rgba(20,16,10,0.45)]`}
       >
-        <div className="mb-5 flex items-start justify-between gap-4">
+        <div className="mb-5 flex items-start justify-between gap-4 border-b border-ink/20 pb-4">
           <div>
-            <h3 className="text-lg font-semibold text-fg">{title}</h3>
-            {subtitle && <p className="mt-1 text-xs text-fg-2">{subtitle}</p>}
+            <h3 className="font-sans text-xl font-semibold tracking-tight text-cobalt">{title}</h3>
+            {subtitle && (
+              <p className="mt-1 font-serif text-sm italic text-muted">{subtitle}</p>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-edge p-1.5 text-fg-2 transition hover:border-edge-active hover:text-fg"
+            className="box-lbl text-ink"
             aria-label="Close modal"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
         {children}

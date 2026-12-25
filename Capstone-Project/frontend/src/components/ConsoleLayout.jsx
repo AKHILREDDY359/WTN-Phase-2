@@ -8,38 +8,34 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
   Stethoscope,
-  Sun,
   Users,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Logo } from '../components/Logo';
+import { Logo } from './Logo';
 import { useAuth } from '../context/AuthContext';
 import { useHospitalData } from '../context/HospitalDataContext';
-import { useTheme } from '../context/ThemeContext';
 
 export function ConsoleLayout() {
   const { user, authMode, logout } = useAuth();
   const { notifications } = useHospitalData();
-  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
 
   const navItems = [
-    { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
-    { to: '/dashboard/departments', label: 'Departments', icon: Building2 },
-    { to: '/dashboard/doctors', label: 'Doctors & Slots', icon: Stethoscope },
-    { to: '/dashboard/appointments', label: 'Appointments', icon: CalendarCheck },
-    { to: '/dashboard/records', label: 'EMR & Prescriptions', icon: FileText },
-    { to: '/dashboard/billing', label: 'Billing & Payments', icon: CreditCard },
-    { to: '/dashboard/history', label: 'Patient History', icon: History },
+    { to: '/dashboard', label: 'Overview', code: '01', icon: LayoutDashboard, end: true },
+    { to: '/dashboard/departments', label: 'Departments', code: '02', icon: Building2 },
+    { to: '/dashboard/doctors', label: 'Doctors & Slots', code: '03', icon: Stethoscope },
+    { to: '/dashboard/appointments', label: 'Appointments', code: '04', icon: CalendarCheck },
+    { to: '/dashboard/records', label: 'EMR & Rx', code: '05', icon: FileText },
+    { to: '/dashboard/billing', label: 'Billing', code: '06', icon: CreditCard },
+    { to: '/dashboard/history', label: 'History', code: '07', icon: History },
     ...(user?.role !== 'PATIENT'
-      ? [{ to: '/dashboard/patients', label: 'Patients', icon: Users }]
+      ? [{ to: '/dashboard/patients', label: 'Patients', code: '08', icon: Users }]
       : []),
   ];
 
@@ -49,76 +45,85 @@ export function ConsoleLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-base text-fg">
-      {/* Mobile Sidebar Backdrop */}
+    <div className="flex min-h-screen bg-paper text-ink">
+      <div className="paper-grain" />
+
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-ink/45 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
+      {/* Editorial Sidebar */}
       <aside
-        className={`no-print fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-edge bg-surface transition-transform lg:static lg:translate-x-0 ${
+        className={`no-print fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-ink/20 bg-sheet transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-edge px-5">
+        <div className="flex h-[70px] items-center justify-between border-b border-ink/20 px-5">
           <Link to="/" onClick={() => setMobileOpen(false)}>
-            <Logo size={22} />
+            <Logo size={20} />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-1 text-fg-2 lg:hidden"
+            className="text-ink lg:hidden"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-          <p className="mb-2 px-3 font-mono text-[10px] uppercase tracking-widest text-fg-3">
-            Clinical Modules
-          </p>
-          {navItems.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
-                  isActive
-                    ? 'border border-accent-soft/30 bg-accent-mid/15 font-medium text-fg'
-                    : 'border border-transparent text-fg-2 hover:bg-raised hover:text-fg'
-                }`
-              }
-            >
-              <Icon className="h-4 w-4 shrink-0" />
-              {label}
-            </NavLink>
-          ))}
+        <nav className="flex-1 overflow-y-auto px-4 py-5">
+          <p className="lbl mb-3 px-2 text-muted">ARCHIVE INDEX</p>
+          <div className="divide-y divide-ink/10 border-y border-ink/15">
+            {navItems.map(({ to, label, code, icon: Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center justify-between px-2.5 py-3 text-sm transition ${
+                    isActive
+                      ? 'bg-cobalt font-semibold text-sheet'
+                      : 'text-ink hover:bg-cream hover:text-cobalt'
+                  }`
+                }
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  {label}
+                </span>
+                <span className="lbl opacity-70" style={{ fontSize: '9px' }}>
+                  {code}
+                </span>
+              </NavLink>
+            ))}
+          </div>
         </nav>
 
-        <div className="border-t border-edge p-4">
-          <div className="mb-3 rounded-xl border border-edge bg-raised/60 p-3">
+        <div className="border-t border-ink/20 p-4">
+          <div className="mb-3 border border-ink/25 bg-paper p-3">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-accent-soft">
+              <span className="lbl text-cobalt" style={{ fontSize: '9px' }}>
                 {user?.role}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                {authMode === 'live' ? 'LIVE API' : 'DEMO MODE'}
+              <span className="lbl text-sage" style={{ fontSize: '8.5px' }}>
+                {authMode === 'live' ? '● LIVE' : '● DEMO'}
               </span>
             </div>
-            <p className="mt-1 truncate text-sm font-medium text-fg">{user?.name}</p>
-            <p className="truncate font-mono text-[10px] text-fg-3">{user?.id}</p>
+            <p className="mt-1.5 truncate font-serif text-base font-medium text-ink">
+              {user?.name}
+            </p>
+            <p className="lbl mt-0.5 text-muted" style={{ fontSize: '9px' }}>
+              {user?.id}
+            </p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="ghost-btn flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium"
+            className="ink-btn h-9 w-full"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
@@ -128,63 +133,64 @@ export function ConsoleLayout() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between border-b border-edge bg-base/85 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="no-print sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-ink/20 bg-paper/95 px-5 backdrop-blur-sm sm:px-8">
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-edge p-2 text-fg-2 lg:hidden"
+              className="border border-ink p-1.5 text-ink lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="font-mono text-xs text-fg-3">
-              console.medcore.health
-            </span>
+            <Link to="/" className="hidden items-center gap-3 text-cobalt sm:flex">
+              <span className="lbl">ARCHIVE SHELF</span>
+              <span className="h-px w-6 bg-cobalt" />
+              <span className="lbl text-muted">MEDCORE.HEALTH</span>
+            </Link>
           </div>
 
-          <div className="relative flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="rounded-full border border-edge p-2 text-fg-2 transition hover:border-edge-active hover:text-fg"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+          <div className="relative flex items-center gap-3">
+            <Link to="/" className="box-lbl lbl hidden text-ink sm:inline-flex">
+              3D SHELF
+            </Link>
 
             <button
               type="button"
               onClick={() => setNotifOpen((prev) => !prev)}
-              className="relative rounded-full border border-edge p-2 text-fg-2 transition hover:border-edge-active hover:text-fg"
+              className="box-lbl relative gap-1.5 text-ink"
               aria-label="Notifications"
             >
-              <Bell className="h-4 w-4" />
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent-soft" />
+              <Bell className="h-3.5 w-3.5" />
+              <span className="lbl" style={{ fontSize: '9.5px' }}>
+                EVENTS ({notifications.length})
+              </span>
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 top-12 z-50 w-80 rounded-2xl border border-edge bg-surface p-4 shadow-glow">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-fg-3">
-                    Kafka Event Feed
-                  </span>
+              <div className="absolute right-0 top-10 z-50 w-80 border border-ink bg-sheet p-4 shadow-[0_18px_40px_-16px_rgba(20,16,10,0.4)]">
+                <div className="mb-3 flex items-center justify-between border-b border-ink/20 pb-2">
+                  <span className="lbl text-cobalt">KAFKA EVENT LOG</span>
                   <button
                     type="button"
                     onClick={() => setNotifOpen(false)}
-                    className="text-xs text-fg-3 hover:text-fg"
+                    className="lbl text-muted hover:text-ink"
                   >
-                    Close
+                    CLOSE
                   </button>
                 </div>
                 <div className="max-h-72 space-y-2.5 overflow-y-auto">
                   {notifications.slice(0, 6).map((evt) => (
-                    <div key={evt.id} className="rounded-xl border border-edge bg-raised/60 p-2.5">
-                      <div className="flex items-center justify-between font-mono text-[10px]">
-                        <span className="text-accent-soft">{evt.topic}</span>
-                        <span className="text-fg-3">{evt.timestamp}</span>
+                    <div key={evt.id} className="border-b border-ink/10 pb-2.5 last:border-0">
+                      <div className="flex items-center justify-between">
+                        <span className="lbl text-cobalt" style={{ fontSize: '8.5px' }}>
+                          {evt.topic}
+                        </span>
+                        <span className="text-[10px] text-muted">{evt.timestamp}</span>
                       </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-fg-2">{evt.message}</p>
+                      <p className="mt-1 font-serif text-xs leading-relaxed text-ink">
+                        {evt.message}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -193,7 +199,7 @@ export function ConsoleLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1200px] flex-1 p-4 sm:p-6">
+        <main className="mx-auto w-full max-w-[1220px] flex-1 p-5 sm:p-8">
           <Outlet />
         </main>
       </div>
