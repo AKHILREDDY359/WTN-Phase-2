@@ -1,0 +1,18 @@
+# Build output & dependencies
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs & local environment overrides
+*.log
+.env
+application-local.yml
+application-local.properties

@@ -1,161 +1,82 @@
-# 04 — Microservices Communication, Security & API Gateway
+# 04 — Security & API Gateway
 
-> **Wipro TalentNext (WTN) Phase 2 Capstone — Microservices Communication and Security (Exercises 1–7)**
-
----
-
-## 1. Eureka Service Discovery (Exercise 1)
-
-`eureka-server` runs on port **`8761`** and acts as the central registry. All other modules (`api-gateway` and the 7 business microservices) register with:
-
-```yaml
-eureka:
-  client:
-    service-url:
-      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
-```
-
-All inter-service calls use logical uppercase Eureka service IDs (`lb://AUTH-SERVICE`, `lb://DOCTOR-SERVICE`, etc.) resolved dynamically through **Spring Cloud LoadBalancer** — zero hardcoded downstream URLs.
+Every request from the frontend or Postman goes through the **Spring Cloud API Gateway (`8080`)**. It finds the right service using **Eureka (`8761`)** and checks the user's **JWT token**.
 
 ---
 
-## 2. Spring Cloud API Gateway (Exercise 2)
+## Gateway Routes
 
-Configured in [`api-gateway/src/main/resources/application.yml`](../backend/api-gateway/src/main/resources/application.yml) on port **`8080`**.
+| URL Path | Sent To |
+| --- | --- |
+| `/api/auth/**` | `auth-service` |
+| `/api/patients/**` | `patient-service` |
+| `/api/doctors/**` | `doctor-service` |
+| `/api/appointments/**` | `appointment-service` |
+| `/api/records/**` | `medical-record-service` |
+| `/api/billing/**` | `billing-service` |
+| `/api/notifications/**` | `notification-service` |
 
-### Route Table
-
-| Route ID | Predicate Path | Target Load-Balanced URI |
-| --- | --- | --- |
-| `auth-service` | `/api/auth/**` | `lb://AUTH-SERVICE` |
-| `patient-service` | `/api/patients/**` | `lb://PATIENT-SERVICE` |
-| `doctor-service` | `/api/doctors/**` | `lb://DOCTOR-SERVICE` |
-| `appointment-service` | `/api/appointments/**` | `lb://APPOINTMENT-SERVICE` |
-| `medical-record-service` | `/api/records/**` | `lb://MEDICAL-RECORD-SERVICE` |
-| `billing-service` | `/api/billing/**` | `lb://BILLING-SERVICE` |
-| `notification-service` | `/api/notifications/**` | `lb://NOTIFICATION-SERVICE` |
-
-### Global CORS Configuration
-
-- **Allowed Origins:** `http://localhost:5174`, `http://localhost:5173`
-- **Allowed Methods:** `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`
-- **Allowed Headers:** `*`
-- **Allow Credentials:** `true`
-- **Discovery Locator:** Enabled (`lower-case-service-id: true`)
-- **Actuator Exposure:** `health`, `info`, `gateway`
+Allowed frontend origins (CORS): `http://localhost:5174` and `http://localhost:5173`.
 
 ---
 
-## 3. JWT Authentication Flow (Exercises 4–5)
+## How Login & JWT Work
 
-```mermaid
-sequenceDiagram
-    participant U as React Frontend / Postman
-    participant GW as API Gateway (8080)
-    participant AUTH as auth-service (8081)
-    participant SVC as Downstream Service
+1. User logs in via `POST /api/auth/login`.
+2. `auth-service` checks the BCrypt password and returns a signed **HS256 JWT token**.
+3. On later requests, the frontend sends header:
+   ```text
+   Authorization: Bearer <your-token>
+   ```
+4. `JwtAuthGlobalFilter` in the API Gateway checks the token:
+   - Missing or invalid token → returns **`401 Unauthorized`**.
+   - Valid token → forwards user info headers (`X-User-Id`, `X-User-Email`, `X-User-Name`, `X-User-Role`) to the backend service.
 
-    U->>GW: POST /api/auth/login (email, password)
-    GW->>AUTH: Forward (public path)
-    AUTH->>AUTH: Verify BCrypt password & sign HS256 JWT
-    AUTH-->>U: 200 OK { token, user }
-
-    U->>GW: GET /api/appointments (Authorization: Bearer <jwt>)
-    GW->>GW: JwtAuthGlobalFilter verifies signature & expiry
-    alt Invalid / Missing Token
-        GW-->>U: 401 Unauthorized (JSON error body)
-    else Valid Token
-        GW->>SVC: Forward + X-User-Id, X-User-Email, X-User-Name, X-User-Role
-        SVC-->>U: 200 OK / 403 Forbidden (per role guard)
-    end
-```
-
-### `JwtAuthGlobalFilter` Rules
-
-Implemented in [`JwtAuthGlobalFilter.java`](../backend/api-gateway/src/main/java/com/medcore/hms/gateway/filter/JwtAuthGlobalFilter.java) (order `-100`):
-
-- **Public Paths (bypass JWT check):**
-  - `OPTIONS` preflight requests
-  - `/api/auth/login`
-  - `/api/auth/register`
-  - `/actuator/**`
-  - `GET /api/doctors`
-  - `GET /api/doctors/departments**`
-- **All Other Paths:** Require `Authorization: Bearer <token>` signed with **HS256** (`jwt.secret` from `${JWT_SECRET:...}`).
-- **Propagated Downstream Headers:**
-  - `X-User-Id` ← claim `id`
-  - `X-User-Email` ← claim `sub`
-  - `X-User-Name` ← claim `name`
-  - `X-User-Role` ← claim `role`
-- **Unauthorized Response (`401`):**
-  ```json
-  {
-    "timestamp": "2026-12-26T02:30:00Z",
-    "status": 401,
-    "error": "Unauthorized",
-    "message": "Missing or malformed Authorization Bearer token",
-    "path": "/api/appointments"
-  }
-  ```
+**Public URLs (no token needed):**
+- `POST /api/auth/login`
+- `POST /api/auth/register`
+- `GET /api/doctors` and `GET /api/doctors/departments/**`
+- `/actuator/**`
 
 ---
 
-## 4. Role-Based Access Control (RBAC) Matrix (Exercise 6)
+## Role Permissions
 
-Mapped directly from the WTN syllabus roles (`Admin / Faculty / Student`) to hospital roles (`ADMIN / DOCTOR / PATIENT`):
-
-| Operation / Endpoint | `PATIENT` (Student) | `DOCTOR` (Faculty) | `ADMIN` (Admin) |
+| Action | `PATIENT` | `DOCTOR` | `ADMIN` |
 | --- | :---: | :---: | :---: |
-| Browse departments & doctors (`GET /api/doctors/**`) | Public | Public | Public |
-| Create department (`POST /api/doctors/departments`) | `403` | `403` | Allowed |
-| Update doctor availability (`PUT /api/doctors/{id}/availability`) | `403` | Allowed | Allowed |
-| Issue EMR & prescription (`POST /api/records`) | `403` | Allowed | Allowed |
-| Delete patient record (`DELETE /api/patients/{id}`) | `403` | `403` | Allowed |
-| Book & view own appointments (`/api/appointments`) | Allowed | Allowed | Allowed |
-| View EMRs & pay own invoices (`/api/records`, `/api/billing/invoices`) | Allowed | Allowed | Allowed |
-| Access Frontend Patients Directory (`/dashboard/patients`) | Redirected | Allowed | Allowed |
+| Browse doctors & departments | Yes | Yes | Yes |
+| Book appointments & pay bills | Yes | Yes | Yes |
+| View medical records | Yes | Yes | Yes |
+| Update doctor availability | No (`403`) | Yes | Yes |
+| Issue medical records & prescriptions | No (`403`) | Yes | Yes |
+| Open Patients Directory page | No | Yes | Yes |
+| Create a new department | No (`403`) | No (`403`) | Yes |
+| Delete a patient record | No (`403`) | No (`403`) | Yes |
 
 ---
 
-## 5. Testing Unauthorized vs Authorized Requests (Exercise 7)
-
-### 5.1 Unauthorized Request (Expect `401`)
+## Quick Security Checks (`curl`)
 
 ```bash
+# No token -> returns 401 Unauthorized
 curl -i http://localhost:8080/api/appointments
-```
 
-Expected: `HTTP/1.1 401 Unauthorized` with `"Missing or malformed Authorization Bearer token"`.
-
-### 5.2 Obtain JWT Token
-
-```bash
+# Login -> returns 200 OK with JWT token
 curl -s -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"patient@medcore.health","password":"password123"}'
-```
 
-### 5.3 Authorized Request (Expect `200`)
-
-```bash
+# With token -> returns 200 OK
 curl -i http://localhost:8080/api/appointments \
-  -H "Authorization: Bearer <paste-jwt-token>"
-```
+  -H "Authorization: Bearer <token>"
 
-### 5.4 Role-Restricted Request as Patient (Expect `403`)
-
-```bash
+# Patient trying Admin action -> returns 403 Forbidden
 curl -i -X POST http://localhost:8080/api/doctors/departments \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <patient-jwt-token>" \
+  -H "Authorization: Bearer <patient-token>" \
   -d '{"name":"Oncology","wing":"Block D","headDoctor":"Dr. S. Rao","doctorsCount":4,"activeBeds":14}'
 ```
 
-Expected: `HTTP/1.1 403 Forbidden` (`"Admin role required to create departments"`).
-
 ---
 
-## Navigation
-
-- Previous: [03 — API & Microservices Catalog](./03-API-AND-MICROSERVICES.md)
-- Next: [05 — Frontend Documentation](./05-FRONTEND-DOCUMENTATION.md)
+Previous: [03 — Backend APIs](./03-API-AND-MICROSERVICES.md) · Next: [05 — Frontend Guide](./05-FRONTEND-DOCUMENTATION.md)
