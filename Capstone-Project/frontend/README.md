@@ -1,6 +1,6 @@
 # MedCore — Hospital Management System Frontend
 
-React 18 + Vite + Tailwind CSS frontend for the **Hospital Management System** Capstone Project, built with an emerald and deep-teal (`#042F2E` / `#064E3B` / `#0D9488`), white (`#FFFFFF`), and soft mint-white (`#F0FDFA`) healthcare design system using `Mulish` typography.
+React 18 + Vite + Tailwind CSS frontend for the **Hospital Management System** Capstone Project, built with the **Clinical Blue & Teal** healthcare design system (`#123B5D` primary/sidebar, `#176B87` secondary blue, `#20B8A5` accent teal, `#EAF4F7` background, `#FFFFFF` cards) using `Mulish` typography.
 
 ## Features & Functional Modules
 

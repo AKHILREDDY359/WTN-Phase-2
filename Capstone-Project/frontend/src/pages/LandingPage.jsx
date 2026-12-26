@@ -298,7 +298,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 4. Interactive Dashboard Walkthrough Preview (#F0FDFA) */}
+      {/* 4. Interactive Dashboard Walkthrough Preview (#EAF4F7) */}
       <section id="dashboard-preview" className="bg-brand-tint py-16 lg:py-20">
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mx-auto max-w-2xl text-center">
@@ -328,8 +328,8 @@ export function LandingPage() {
             </div>
 
             <div className="grid lg:grid-cols-[210px_1fr]">
-              <div className="hidden border-r border-slate-200 bg-slate-50/70 p-4 lg:block">
-                <p className="mb-3 px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="hidden bg-navy p-4 text-white lg:block">
+                <p className="mb-3 px-2 text-[10px] font-extrabold uppercase tracking-wider text-white/50">
                   Menu
                 </p>
                 <div className="space-y-1 text-[13px] font-semibold">
@@ -338,7 +338,7 @@ export function LandingPage() {
                       <div
                         key={item}
                         className={`rounded-[10px] px-3 py-2 ${
-                          i === 0 ? 'bg-brand text-white' : 'text-slate-600'
+                          i === 0 ? 'bg-brand-accent text-white' : 'text-white/75'
                         }`}
                       >
                         {item}
@@ -467,7 +467,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 6. Doctor OPD & Prescription Showcase (#F0FDFA) */}
+      {/* 6. Doctor OPD & Prescription Showcase (#EAF4F7) */}
       <section className="bg-brand-tint py-16 lg:py-20">
         <div className="grid w-full items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12 xl:px-16">
           <div className="hms-card-blue overflow-hidden p-6">
@@ -671,7 +671,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 9. Why Hospitals Choose MedCore (#F0FDFA) */}
+      {/* 9. Why Hospitals Choose MedCore (#EAF4F7) */}
       <section id="benefits" className="bg-brand-tint py-16 lg:py-20">
         <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="max-w-2xl">

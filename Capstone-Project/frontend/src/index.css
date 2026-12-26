@@ -20,7 +20,7 @@ body {
 
 @layer components {
   .hero-navy-gradient {
-    background: linear-gradient(135deg, #042f2e 0%, #064e3b 58%, #0d9488 135%);
+    background: linear-gradient(135deg, #0c2942 0%, #123b5d 54%, #176b87 115%);
   }
 
   .hms-eyebrow {
@@ -32,16 +32,16 @@ body {
 
   .hms-card {
     background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9e8ee;
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(4, 47, 46, 0.06);
+    box-shadow: 0 8px 24px rgba(18, 59, 93, 0.06);
   }
 
   .hms-card-blue {
     background-color: #ffffff;
-    border: 1px solid #b8ece4;
+    border: 1px solid #c8e0e8;
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(4, 47, 46, 0.05);
+    box-shadow: 0 8px 24px rgba(18, 59, 93, 0.05);
   }
 
   .hms-btn-primary {
@@ -49,7 +49,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: #0d9488;
+    background-color: #20b8a5;
     color: #ffffff;
     font-weight: 700;
     font-size: 14px;
@@ -59,9 +59,9 @@ body {
   }
 
   .hms-btn-primary:hover {
-    background-color: #0f766e;
+    background-color: #199b8b;
     transform: translateY(-1px);
-    box-shadow: 0 14px 28px rgba(6, 78, 59, 0.24);
+    box-shadow: 0 14px 28px rgba(18, 59, 93, 0.22);
   }
 
   .hms-btn-primary:disabled {
@@ -77,8 +77,8 @@ body {
     justify-content: center;
     gap: 0.5rem;
     background-color: #ffffff;
-    color: #064e3b;
-    border: 1px solid #b8ece4;
+    color: #123b5d;
+    border: 1px solid #c8e0e8;
     font-weight: 700;
     font-size: 14px;
     border-radius: 12px;
@@ -87,15 +87,15 @@ body {
   }
 
   .hms-btn-outline:hover {
-    border-color: #0d9488;
-    background-color: #f0fdfa;
-    color: #0f766e;
+    border-color: #176b87;
+    background-color: #eaf4f7;
+    color: #176b87;
   }
 
   .hms-input {
     width: 100%;
     background-color: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #c8e0e8;
     border-radius: 10px;
     padding: 0.625rem 0.875rem;
     font-size: 14px;
@@ -105,8 +105,8 @@ body {
   }
 
   .hms-input:focus {
-    border-color: #0d9488;
-    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    border-color: #176b87;
+    box-shadow: 0 0 0 3px rgba(32, 184, 165, 0.18);
   }
 
   .hms-input::placeholder {
@@ -128,12 +128,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b9d4de;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #176b87;
 }
 
 @media print {

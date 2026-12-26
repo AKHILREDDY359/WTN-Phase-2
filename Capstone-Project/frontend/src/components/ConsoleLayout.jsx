@@ -45,35 +45,35 @@ export function ConsoleLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-brand-tint/55 text-slate-900">
+    <div className="flex min-h-screen bg-brand-tint text-slate-900">
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-navy-deep/45 lg:hidden"
+          className="fixed inset-0 z-40 bg-navy-deep/50 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Sticky White Healthcare Sidebar */}
+      {/* Primary #123B5D Clinical Blue Sidebar */}
       <aside
-        className={`no-print fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`no-print fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-[68px] items-center justify-between border-b border-slate-200 px-5">
+        <div className="flex h-[68px] items-center justify-between border-b border-white/10 px-5">
           <Link to="/" onClick={() => setMobileOpen(false)}>
-            <Logo size={30} />
+            <Logo size={30} dark />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="text-slate-500 lg:hidden"
+            className="text-brand-muted lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-          <p className="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+          <p className="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-wider text-white/50">
             Hospital Modules
           </p>
           {navItems.map(({ to, label, icon: Icon, end }) => (
@@ -85,8 +85,8 @@ export function ConsoleLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-[11px] px-3.5 py-2.5 text-[13.5px] font-bold transition ${
                   isActive
-                    ? 'bg-brand text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-brand-tint hover:text-brand'
+                    ? 'bg-brand-accent text-white shadow-sm'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -96,23 +96,23 @@ export function ConsoleLayout() {
           ))}
         </nav>
 
-        <div className="border-t border-slate-200 p-4">
-          <div className="mb-3 rounded-[12px] border border-brand-border bg-brand-tint/60 p-3">
+        <div className="border-t border-white/10 p-4">
+          <div className="mb-3 rounded-[12px] border border-white/15 bg-white/10 p-3">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-muted">
                 {user?.role}
               </span>
-              <span className="text-[10px] font-bold text-emerald-700">
+              <span className="text-[10px] font-bold text-[#6EE7B7]">
                 ● {authMode === 'live' ? 'ONLINE' : 'ACTIVE'}
               </span>
             </div>
-            <p className="mt-1 truncate text-sm font-extrabold text-navy">{user?.name}</p>
-            <p className="truncate text-[11px] font-semibold text-slate-500">{user?.id}</p>
+            <p className="mt-1 truncate text-sm font-extrabold text-white">{user?.name}</p>
+            <p className="truncate text-[11px] font-semibold text-white/65">{user?.id}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="hms-btn-outline h-10 w-full text-xs"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-white/5 text-xs font-bold text-white transition hover:bg-white/15"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
