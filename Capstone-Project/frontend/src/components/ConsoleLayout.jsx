@@ -182,7 +182,7 @@ export function ConsoleLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1200px] flex-1 p-5 sm:p-7">
+        <main className="w-full flex-1 p-5 sm:p-7 lg:px-10">
           <Outlet />
         </main>
       </div>

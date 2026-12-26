@@ -111,7 +111,7 @@ export function LandingPage() {
     <div className="min-h-screen bg-white text-slate-900">
       {/* 1. Sticky Header */}
       <header className="sticky top-0 z-40 h-[68px] border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-5">
+        <div className="flex h-full w-full items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
           <Link to="/">
             <Logo size={34} />
           </Link>
@@ -141,8 +141,8 @@ export function LandingPage() {
       </header>
 
       {/* 2. Deep-Navy Gradient Hero */}
-      <section className="hero-navy-gradient text-white">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:py-20">
+      <section className="hero-navy-gradient flex min-h-[calc(100vh-68px)] items-center text-white">
+        <div className="grid w-full gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:px-12 lg:py-16 xl:px-16">
           <div>
             <span className="hms-eyebrow inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-brand-muted">
               HOSPITAL MANAGEMENT SYSTEM
@@ -275,7 +275,7 @@ export function LandingPage() {
 
       {/* 3. Hospital Departments Strip (White) */}
       <section className="border-b border-slate-200 bg-white py-12">
-        <div className="mx-auto max-w-[1200px] px-5">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <p className="hms-eyebrow mb-6 text-center text-slate-500">
             CONNECTED HOSPITAL DEPARTMENTS &amp; BED CAPACITY
           </p>
@@ -300,7 +300,7 @@ export function LandingPage() {
 
       {/* 4. Interactive Dashboard Walkthrough Preview (#F0FDFA) */}
       <section id="dashboard-preview" className="bg-brand-tint py-16 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-5">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mx-auto max-w-2xl text-center">
             <span className="hms-eyebrow text-brand">LIVE OPERATIONS CONSOLE</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[38px]">
@@ -421,7 +421,7 @@ export function LandingPage() {
 
       {/* 5. 4-Step Patient Journey (White) */}
       <section className="bg-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-5">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="max-w-2xl">
             <span className="hms-eyebrow text-brand">PATIENT JOURNEY</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[38px]">
@@ -469,7 +469,7 @@ export function LandingPage() {
 
       {/* 6. Doctor OPD & Prescription Showcase (#F0FDFA) */}
       <section className="bg-brand-tint py-16 lg:py-20">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 lg:grid-cols-2">
+        <div className="grid w-full items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12 xl:px-16">
           <div className="hms-card-blue overflow-hidden p-6">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div>
@@ -545,7 +545,7 @@ export function LandingPage() {
 
       {/* 7. All 9 Modules Directory (White) */}
       <section id="modules" className="bg-white py-16 lg:py-20">
-        <div className="mx-auto grid max-w-[1200px] items-start gap-10 px-5 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid w-full items-start gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14 lg:px-12 xl:px-16">
           <div>
             <span className="hms-eyebrow text-brand">COMPLETE HMS SUITE</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[36px]">
@@ -629,7 +629,7 @@ export function LandingPage() {
 
       {/* 8. Hospital Billing Feature Row */}
       <section id="billing" className="border-t border-slate-100 bg-white py-16">
-        <div className="mx-auto max-w-[1200px] px-5">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <span className="hms-eyebrow text-brand">BILLING &amp; PAYMENTS</span>
           <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[38px]">
             Hospital billing software, built into your HMS
@@ -673,7 +673,7 @@ export function LandingPage() {
 
       {/* 9. Why Hospitals Choose MedCore (#F0FDFA) */}
       <section id="benefits" className="bg-brand-tint py-16 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-5">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="max-w-2xl">
             <span className="hms-eyebrow text-brand">WHY MEDCORE</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[36px]">
@@ -697,7 +697,7 @@ export function LandingPage() {
 
       {/* 10. FAQ + Sticky CTA Sidebar (White) */}
       <section id="faq" className="bg-white py-16 lg:py-20">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 lg:grid-cols-[1.4fr_0.6fr]">
+        <div className="grid w-full gap-10 px-5 sm:px-8 lg:grid-cols-[1.45fr_0.55fr] lg:gap-12 lg:px-12 xl:px-16">
           <div>
             <span className="hms-eyebrow text-brand">FREQUENTLY ASKED QUESTIONS</span>
             <h2 className="mt-2 text-[28px] font-extrabold tracking-tight text-navy sm:text-[34px]">
@@ -780,7 +780,7 @@ export function LandingPage() {
 
       {/* 12. Clean Minimal Footer */}
       <footer className="border-t border-slate-200 bg-white py-8">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5">
+        <div className="flex w-full flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 xl:px-16">
           <Logo size={28} />
           <p className="text-xs font-semibold text-slate-500">
             © 2026 MedCore Hospital Management System
