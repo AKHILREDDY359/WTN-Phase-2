@@ -20,7 +20,7 @@ body {
 
 @layer components {
   .hero-navy-gradient {
-    background: linear-gradient(135deg, #0d1b3e 0%, #1b3c74 58%, #0f68ea 135%);
+    background: linear-gradient(135deg, #042f2e 0%, #064e3b 58%, #0d9488 135%);
   }
 
   .hms-eyebrow {
@@ -34,14 +34,14 @@ body {
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 8px 24px rgba(4, 47, 46, 0.06);
   }
 
   .hms-card-blue {
     background-color: #ffffff;
-    border: 1px solid #cfdcfa;
+    border: 1px solid #b8ece4;
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 8px 24px rgba(4, 47, 46, 0.05);
   }
 
   .hms-btn-primary {
@@ -49,7 +49,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: #0f68ea;
+    background-color: #0d9488;
     color: #ffffff;
     font-weight: 700;
     font-size: 14px;
@@ -59,9 +59,9 @@ body {
   }
 
   .hms-btn-primary:hover {
-    background-color: #0b57c8;
+    background-color: #0f766e;
     transform: translateY(-1px);
-    box-shadow: 0 14px 28px rgba(27, 60, 116, 0.24);
+    box-shadow: 0 14px 28px rgba(6, 78, 59, 0.24);
   }
 
   .hms-btn-primary:disabled {
@@ -77,8 +77,8 @@ body {
     justify-content: center;
     gap: 0.5rem;
     background-color: #ffffff;
-    color: #1b3c74;
-    border: 1px solid #cfdcfa;
+    color: #064e3b;
+    border: 1px solid #b8ece4;
     font-weight: 700;
     font-size: 14px;
     border-radius: 12px;
@@ -87,9 +87,9 @@ body {
   }
 
   .hms-btn-outline:hover {
-    border-color: #0f68ea;
-    background-color: #eff4ff;
-    color: #0f68ea;
+    border-color: #0d9488;
+    background-color: #f0fdfa;
+    color: #0f766e;
   }
 
   .hms-input {
@@ -105,8 +105,8 @@ body {
   }
 
   .hms-input:focus {
-    border-color: #0f68ea;
-    box-shadow: 0 0 0 3px rgba(15, 104, 234, 0.14);
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
   }
 
   .hms-input::placeholder {

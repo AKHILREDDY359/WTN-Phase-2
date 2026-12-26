@@ -298,7 +298,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 4. Interactive Dashboard Walkthrough Preview (#EFF4FF) */}
+      {/* 4. Interactive Dashboard Walkthrough Preview (#F0FDFA) */}
       <section id="dashboard-preview" className="bg-brand-tint py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-5">
           <div className="mx-auto max-w-2xl text-center">
@@ -467,7 +467,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 6. Doctor OPD & Prescription Showcase (#EFF4FF) */}
+      {/* 6. Doctor OPD & Prescription Showcase (#F0FDFA) */}
       <section className="bg-brand-tint py-16 lg:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 lg:grid-cols-2">
           <div className="hms-card-blue overflow-hidden p-6">
@@ -671,7 +671,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 9. Why Hospitals Choose MedCore (#EFF4FF) */}
+      {/* 9. Why Hospitals Choose MedCore (#F0FDFA) */}
       <section id="benefits" className="bg-brand-tint py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-5">
           <div className="max-w-2xl">
