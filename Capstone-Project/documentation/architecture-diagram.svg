@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780" width="1280" height="780" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123B5D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#20B8A5"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#176B87"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#123B5D" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#123B5D"/>
+      <stop offset="100%" stop-color="#176B87"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1280" height="780" fill="#EAF4F7"/>
+
+  <!-- Top Header Banner -->
+  <rect x="0" y="0" width="1280" height="76" fill="url(#headerGrad)"/>
+  <rect x="36" y="18" width="40" height="40" rx="10" fill="#20B8A5"/>
+  <path d="M56 27 v22 M45 38 h22" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="90" y="38" fill="#FFFFFF" font-size="22" font-weight="800" letter-spacing="0.2">MedCore Hospital Management System — Microservices Architecture</text>
+  <text x="90" y="58" fill="#D4ECF2" font-size="13" font-weight="500">React 18 · Spring Cloud Gateway (JWT) · Eureka Discovery · 7 Spring Boot 3.3 Microservices · MySQL 8 (DB-per-Service) · Apache Kafka · Resilience4J</text>
+
+  <!-- Layer 1: Client / Frontend -->
+  <rect x="36" y="100" width="1208" height="82" rx="12" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="36" y="100" width="8" height="82" rx="4" fill="#20B8A5"/>
+  <text x="64" y="128" fill="#123B5D" font-size="13" font-weight="800" letter-spacing="0.8">PRESENTATION LAYER</text>
+  <text x="64" y="150" fill="#176B87" font-size="15" font-weight="700">MedCore React 18 Frontend (Vite + Tailwind CSS) — Port 5174</text>
+  <text x="64" y="169" fill="#4A6478" font-size="12">Landing · Auth (Login/Register) · Dashboard · Departments · Doctors · Appointments · EMR &amp; Rx · Billing · History · Patients</text>
+
+  <!-- Role Badges -->
+  <rect x="920" y="122" width="88" height="36" rx="8" fill="#EAF4F7" stroke="#176B87" stroke-width="1.2"/>
+  <text x="964" y="145" text-anchor="middle" fill="#123B5D" font-size="12" font-weight="700">PATIENT</text>
+  <rect x="1020" y="122" width="88" height="36" rx="8" fill="#EAF4F7" stroke="#176B87" stroke-width="1.2"/>
+  <text x="1064" y="145" text-anchor="middle" fill="#123B5D" font-size="12" font-weight="700">DOCTOR</text>
+  <rect x="1120" y="122" width="88" height="36" rx="8" fill="#123B5D"/>
+  <text x="1164" y="145" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">ADMIN</text>
+
+  <!-- Arrow Frontend -> Gateway -->
+  <line x1="640" y1="182" x2="640" y2="216" stroke="#123B5D" stroke-width="2.5" marker-end="url(#arrow-navy)"/>
+  <rect x="445" y="187" width="184" height="22" rx="11" fill="#123B5D"/>
+  <text x="537" y="202" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">REST /api/** + Bearer JWT</text>
+
+  <!-- Layer 2: Edge / Discovery -->
+  <rect x="200" y="220" width="620" height="74" rx="12" fill="#123B5D" filter="url(#shadow)"/>
+  <text x="510" y="246" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="800" letter-spacing="1">EDGE &amp; SECURITY LAYER</text>
+  <text x="510" y="267" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Spring Cloud API Gateway — Port 8080</text>
+  <text x="510" y="284" text-anchor="middle" fill="#D4ECF2" font-size="11.5">JwtAuthGlobalFilter (HS256) · CORS · lb:// Routing · X-User-Id / X-User-Email / X-User-Name / X-User-Role</text>
+
+  <!-- Eureka Server -->
+  <rect x="870" y="220" width="374" height="74" rx="12" fill="#176B87" filter="url(#shadow)"/>
+  <text x="1057" y="246" text-anchor="middle" fill="#D4ECF2" font-size="11" font-weight="800" letter-spacing="1">SERVICE DISCOVERY</text>
+  <text x="1057" y="267" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Netflix Eureka Server — Port 8761</text>
+  <text x="1057" y="284" text-anchor="middle" fill="#EAF4F7" font-size="11.5">Dynamic Registry &amp; Heartbeats for 8 Registered Clients</text>
+
+  <!-- Gateway <-> Eureka -->
+  <line x1="820" y1="257" x2="866" y2="257" stroke="#20B8A5" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+
+  <!-- Distribution Bus from Gateway -->
+  <line x1="510" y1="294" x2="510" y2="322" stroke="#123B5D" stroke-width="2.2"/>
+  <line x1="120" y1="322" x2="1160" y2="322" stroke="#123B5D" stroke-width="2.2"/>
+
+  <!-- Vertical drops to 7 services (centers: 120, 293, 467, 640, 813, 987, 1160) -->
+  <line x1="120" y1="322" x2="120" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="293" y1="322" x2="293" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="467" y1="322" x2="467" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="640" y1="322" x2="640" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="813" y1="322" x2="813" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="987" y1="322" x2="987" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="1160" y1="322" x2="1160" y2="348" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <!-- 7 Microservice Cards (width 160, gap 13.3 -> centers 120, 293, 467, 640, 813, 987, 1160) -->
+  <!-- 1. AuthService -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#176B87" stroke-width="1.5"/>
+    <rect x="40" y="352" width="160" height="30" rx="10" fill="#176B87"/>
+    <rect x="40" y="370" width="160" height="12" fill="#176B87"/>
+    <text x="120" y="372" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">AuthService</text>
+    <text x="120" y="401" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="700">Port :8081</text>
+    <text x="120" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/auth/**</text>
+    <text x="120" y="438" text-anchor="middle" fill="#4A6478" font-size="10">BCrypt · HS256 JWT</text>
+    <text x="120" y="454" text-anchor="middle" fill="#4A6478" font-size="10">RBAC Roles</text>
+    <rect x="56" y="465" width="128" height="18" rx="4" fill="#EAF4F7"/>
+    <text x="120" y="478" text-anchor="middle" fill="#176B87" font-size="9.5" font-weight="700">Feign → Patient</text>
+  </g>
+
+  <!-- 2. PatientService -->
+  <g filter="url(#shadow)">
+    <rect x="213" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#176B87" stroke-width="1.5"/>
+    <rect x="213" y="352" width="160" height="30" rx="10" fill="#176B87"/>
+    <rect x="213" y="370" width="160" height="12" fill="#176B87"/>
+    <text x="293" y="372" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">PatientService</text>
+    <text x="293" y="401" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="700">Port :8082</text>
+    <text x="293" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/patients/**</text>
+    <text x="293" y="438" text-anchor="middle" fill="#4A6478" font-size="10">Profiles &amp; Allergies</text>
+    <text x="293" y="454" text-anchor="middle" fill="#4A6478" font-size="10">CRUD + Search</text>
+    <rect x="229" y="465" width="128" height="18" rx="4" fill="#EAF4F7"/>
+    <text x="293" y="478" text-anchor="middle" fill="#176B87" font-size="9.5" font-weight="700">ADMIN Delete Guard</text>
+  </g>
+
+  <!-- 3. DoctorService -->
+  <g filter="url(#shadow)">
+    <rect x="387" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#176B87" stroke-width="1.5"/>
+    <rect x="387" y="352" width="160" height="30" rx="10" fill="#176B87"/>
+    <rect x="387" y="370" width="160" height="12" fill="#176B87"/>
+    <text x="467" y="372" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">DoctorService</text>
+    <text x="467" y="401" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="700">Port :8083</text>
+    <text x="467" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/doctors/**</text>
+    <text x="467" y="438" text-anchor="middle" fill="#4A6478" font-size="10">Departments &amp; Beds</text>
+    <text x="467" y="454" text-anchor="middle" fill="#4A6478" font-size="10">OPD Slot Schedules</text>
+    <rect x="403" y="465" width="128" height="18" rx="4" fill="#EAF4F7"/>
+    <text x="467" y="478" text-anchor="middle" fill="#176B87" font-size="9.5" font-weight="700">Public GET Catalog</text>
+  </g>
+
+  <!-- 4. AppointmentService -->
+  <g filter="url(#shadow)">
+    <rect x="560" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#20B8A5" stroke-width="2"/>
+    <rect x="560" y="352" width="160" height="30" rx="10" fill="#123B5D"/>
+    <rect x="560" y="370" width="160" height="12" fill="#123B5D"/>
+    <text x="640" y="372" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">AppointmentService</text>
+    <text x="640" y="401" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="700">Port :8084</text>
+    <text x="640" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/appointments/**</text>
+    <text x="640" y="438" text-anchor="middle" fill="#4A6478" font-size="10">Booking &amp; Status</text>
+    <text x="640" y="454" text-anchor="middle" fill="#4A6478" font-size="10">Resilience4J CB</text>
+    <rect x="572" y="465" width="136" height="18" rx="4" fill="#E3F8F5"/>
+    <text x="640" y="478" text-anchor="middle" fill="#123B5D" font-size="9.5" font-weight="700">Feign → Doctor/Billing</text>
+  </g>
+
+  <!-- 5. MedicalRecordService -->
+  <g filter="url(#shadow)">
+    <rect x="733" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#176B87" stroke-width="1.5"/>
+    <rect x="733" y="352" width="160" height="30" rx="10" fill="#176B87"/>
+    <rect x="733" y="370" width="160" height="12" fill="#176B87"/>
+    <text x="813" y="372" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">MedicalRecordService</text>
+    <text x="813" y="401" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="700">Port :8085</text>
+    <text x="813" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/records/**</text>
+    <text x="813" y="438" text-anchor="middle" fill="#4A6478" font-size="10">EMR, Vitals &amp; Notes</text>
+    <text x="813" y="454" text-anchor="middle" fill="#4A6478" font-size="10">Prescriptions (Rx)</text>
+    <rect x="749" y="465" width="128" height="18" rx="4" fill="#EAF4F7"/>
+    <text x="813" y="478" text-anchor="middle" fill="#176B87" font-size="9.5" font-weight="700">Feign → Appointment</text>
+  </g>
+
+  <!-- 6. BillingService -->
+  <g filter="url(#shadow)">
+    <rect x="907" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#176B87" stroke-width="1.5"/>
+    <rect x="907" y="352" width="160" height="30" rx="10" fill="#176B87"/>
+    <rect x="907" y="370" width="160" height="12" fill="#176B87"/>
+    <text x="987" y="372" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">BillingService</text>
+    <text x="987" y="401" text-anchor="middle" fill="#20B8A5" font-size="11" font-weight="700">Port :8086</text>
+    <text x="987" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/billing/invoices</text>
+    <text x="987" y="438" text-anchor="middle" fill="#4A6478" font-size="10">Itemized Invoices</text>
+    <text x="987" y="454" text-anchor="middle" fill="#4A6478" font-size="10">UPI / Card / Bank</text>
+    <rect x="923" y="465" width="128" height="18" rx="4" fill="#EAF4F7"/>
+    <text x="987" y="478" text-anchor="middle" fill="#176B87" font-size="9.5" font-weight="700">Payment Settlement</text>
+  </g>
+
+  <!-- 7. NotificationService -->
+  <g filter="url(#shadow)">
+    <rect x="1080" y="352" width="160" height="140" rx="10" fill="#FFFFFF" stroke="#20B8A5" stroke-width="2"/>
+    <rect x="1080" y="352" width="160" height="30" rx="10" fill="#20B8A5"/>
+    <rect x="1080" y="370" width="160" height="12" fill="#20B8A5"/>
+    <text x="1160" y="372" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">NotificationService</text>
+    <text x="1160" y="401" text-anchor="middle" fill="#176B87" font-size="11" font-weight="700">Port :8087</text>
+    <text x="1160" y="420" text-anchor="middle" fill="#123B5D" font-size="10.5">/api/notifications/**</text>
+    <text x="1160" y="438" text-anchor="middle" fill="#4A6478" font-size="10">Kafka Consumer</text>
+    <text x="1160" y="454" text-anchor="middle" fill="#4A6478" font-size="10">9 Event Topics</text>
+    <rect x="1096" y="465" width="128" height="18" rx="4" fill="#E3F8F5"/>
+    <text x="1160" y="478" text-anchor="middle" fill="#123B5D" font-size="9.5" font-weight="700">Stateless Event Feed</text>
+  </g>
+
+  <!-- DB Layer arrows (6 stateful services) -->
+  <line x1="120" y1="492" x2="120" y2="526" stroke="#176B87" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="293" y1="492" x2="293" y2="526" stroke="#176B87" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="467" y1="492" x2="467" y2="526" stroke="#176B87" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="640" y1="492" x2="640" y2="526" stroke="#176B87" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="813" y1="492" x2="813" y2="526" stroke="#176B87" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="987" y1="492" x2="987" y2="526" stroke="#176B87" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 6 MySQL Database Boxes -->
+  <g>
+    <rect x="46" y="530" width="148" height="58" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5"/>
+    <ellipse cx="120" cy="542" rx="64" ry="7" fill="#D4ECF2"/>
+    <text x="120" y="562" text-anchor="middle" fill="#123B5D" font-size="11" font-weight="700">hms_auth_db</text>
+    <text x="120" y="577" text-anchor="middle" fill="#4A6478" font-size="9.5">users</text>
+  </g>
+  <g>
+    <rect x="219" y="530" width="148" height="58" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5"/>
+    <ellipse cx="293" cy="542" rx="64" ry="7" fill="#D4ECF2"/>
+    <text x="293" y="562" text-anchor="middle" fill="#123B5D" font-size="11" font-weight="700">hms_patient_db</text>
+    <text x="293" y="577" text-anchor="middle" fill="#4A6478" font-size="9.5">patients</text>
+  </g>
+  <g>
+    <rect x="393" y="530" width="148" height="58" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5"/>
+    <ellipse cx="467" cy="542" rx="64" ry="7" fill="#D4ECF2"/>
+    <text x="467" y="562" text-anchor="middle" fill="#123B5D" font-size="11" font-weight="700">hms_doctor_db</text>
+    <text x="467" y="577" text-anchor="middle" fill="#4A6478" font-size="9.5">departments · doctors</text>
+  </g>
+  <g>
+    <rect x="566" y="530" width="148" height="58" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5"/>
+    <ellipse cx="640" cy="542" rx="64" ry="7" fill="#D4ECF2"/>
+    <text x="640" y="562" text-anchor="middle" fill="#123B5D" font-size="11" font-weight="700">hms_appointment_db</text>
+    <text x="640" y="577" text-anchor="middle" fill="#4A6478" font-size="9.5">appointments</text>
+  </g>
+  <g>
+    <rect x="739" y="530" width="148" height="58" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5"/>
+    <ellipse cx="813" cy="542" rx="64" ry="7" fill="#D4ECF2"/>
+    <text x="813" y="562" text-anchor="middle" fill="#123B5D" font-size="11" font-weight="700">hms_record_db</text>
+    <text x="813" y="577" text-anchor="middle" fill="#4A6478" font-size="9.5">medical_records · meds</text>
+  </g>
+  <g>
+    <rect x="913" y="530" width="148" height="58" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1.5"/>
+    <ellipse cx="987" cy="542" rx="64" ry="7" fill="#D4ECF2"/>
+    <text x="987" y="562" text-anchor="middle" fill="#123B5D" font-size="11" font-weight="700">hms_billing_db</text>
+    <text x="987" y="577" text-anchor="middle" fill="#4A6478" font-size="9.5">invoices · invoice_items</text>
+  </g>
+
+  <!-- Apache Kafka Event Bus -->
+  <rect x="40" y="618" width="1200" height="86" rx="12" fill="#123B5D" filter="url(#shadow)"/>
+  <text x="640" y="646" text-anchor="middle" fill="#20B8A5" font-size="11.5" font-weight="800" letter-spacing="1.2">EVENT-DRIVEN MESSAGING BUS — APACHE KAFKA 3.8 (KRaft · localhost:9092 · Optional HMS_KAFKA_ENABLED)</text>
+  <text x="640" y="669" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">user.registered  ·  patient.registered  ·  doctor.department.created  ·  doctor.schedule.updated  ·  appointment.booked</text>
+  <text x="640" y="688" text-anchor="middle" fill="#D4ECF2" font-size="11.5" font-weight="600">appointment.updated  ·  prescription.issued  ·  billing.invoice.generated  ·  billing.payment.completed</text>
+
+  <!-- Kafka Consumer Arrow into NotificationService -->
+  <line x1="1160" y1="618" x2="1160" y2="496" stroke="#20B8A5" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <rect x="1084" y="544" width="152" height="22" rx="11" fill="#20B8A5"/>
+  <text x="1160" y="559" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">KafkaListener Consume</text>
+
+  <!-- Footer Legend -->
+  <rect x="40" y="724" width="1200" height="36" rx="8" fill="#FFFFFF" stroke="#C8E0E8" stroke-width="1"/>
+  <line x1="66" y1="742" x2="100" y2="742" stroke="#123B5D" stroke-width="2.2" marker-end="url(#arrow-navy)"/>
+  <text x="110" y="746" fill="#123B5D" font-size="11" font-weight="600">Synchronous REST / OpenFeign</text>
+  <line x1="320" y1="742" x2="354" y2="742" stroke="#20B8A5" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-teal)"/>
+  <text x="364" y="746" fill="#123B5D" font-size="11" font-weight="600">Eureka Discovery / Registration</text>
+  <line x1="590" y1="742" x2="624" y2="742" stroke="#20B8A5" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="634" y="746" fill="#123B5D" font-size="11" font-weight="600">Async Kafka Event Stream</text>
+  <rect x="820" y="734" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#20B8A5" stroke-width="2"/>
+  <text x="844" y="746" fill="#123B5D" font-size="11" font-weight="600">Resilience4J / Event Consumer Highlight</text>
+  <text x="1220" y="746" text-anchor="end" fill="#4A6478" font-size="10.5">WTN Phase 2 Capstone · MedCore HMS</text>
+</svg>
