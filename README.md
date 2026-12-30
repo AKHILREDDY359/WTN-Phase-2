@@ -1,22 +1,36 @@
 # WTN-Phase-2
 
-Wipro TalentNext (WTN) Phase 2 Hands-On Lab Exercises.
+Wipro TalentNext (WTN) Phase 2 submission repository containing Lab Practice Exercises and the Hospital Management System Capstone Project.
 
 ## Repository Structure
 
 ```text
 WTN-Phase-2/
-├── Capstone-Project/
-├── Hands-On-Lab-Exercises/
-│   ├── BACKEND-HANDS-ON-LAB-EXERCISES/
-│   ├── REACT-JS-HANDS-ON-LAB-EXERCISES/
-│   └── TYPESCRIPT-AND-ANGULAR-HANDS-ON-LAB-EXERCISES/
+│
+├── Lab_Practice_Exercises/
+│   ├── Backend-SpringBoot/
+│   ├── React-JS/
+│   └── TypeScript-Angular/
+│
+├── Capstone_Project/
+│   └── Hospital-Management-System/
+│       ├── frontend/
+│       ├── backend/
+│       ├── database/
+│       ├── architecture-diagram/
+│       ├── demo/
+│       ├── documentation/
+│       ├── postman-collection/
+│       └── README.md
+│
 └── README.md
 ```
 
 ## Sections
 
-- [Capstone Project](Capstone-Project/README.md)
-- [Backend Hands-On Lab Exercises](Hands-On-Lab-Exercises/BACKEND-HANDS-ON-LAB-EXERCISES/README.md)
-- [React JS Hands-On Lab Exercises](Hands-On-Lab-Exercises/REACT-JS-HANDS-ON-LAB-EXERCISES/README.md)
-- [TypeScript and Angular Hands-On Lab Exercises](Hands-On-Lab-Exercises/TYPESCRIPT-AND-ANGULAR-HANDS-ON-LAB-EXERCISES/README.md)
+- **Lab Practice Exercises**
+  - [Backend Spring Boot](Lab_Practice_Exercises/Backend-SpringBoot/README.md)
+  - [React JS](Lab_Practice_Exercises/React-JS/README.md)
+  - [TypeScript and Angular](Lab_Practice_Exercises/TypeScript-Angular/README.md)
+- **Capstone Project**
+  - [Hospital Management System (MedCore)](Capstone_Project/Hospital-Management-System/README.md)
